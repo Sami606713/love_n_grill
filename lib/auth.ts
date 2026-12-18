@@ -1,5 +1,6 @@
 import "server-only";
 import { and, eq } from "drizzle-orm";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db, schema } from "@/lib/db";
@@ -31,7 +32,9 @@ export async function endStaffSession() {
 /** The signed-in staff member, re-checked against the database (so deactivating someone works instantly). */
 export async function getStaff(): Promise<StaffUser | null> {
   const token = verify<StaffToken>((await cookies()).get(STAFF_COOKIE)?.value);
-  if (!token || token.exp < Date.now()) return null;
+  if (!token) return null;
+  await io(); // the expiry check reads the clock: do it per request
+  if (token.exp < Date.now()) return null;
   const [row] = await db
     .select({ id: schema.staff.id, name: schema.staff.name, email: schema.staff.email, role: schema.staff.role })
     .from(schema.staff)

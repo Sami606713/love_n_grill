@@ -20,6 +20,7 @@ const PERMISSION_LABEL: Record<string, string> = {
   "wifi.manage": "Change guest Wi-Fi",
   "staff.manage": "Manage staff",
   "staff.manage_admins": "Manage admins",
+  "reports.view": "See the dashboard and sales reports",
 };
 
 export default function AccountPage() {

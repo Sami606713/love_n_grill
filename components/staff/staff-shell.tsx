@@ -3,12 +3,19 @@ import { ROLE_INFO, can, type Permission } from "@/lib/permissions";
 import { Sidebar, type NavGroup } from "@/components/staff/sidebar";
 import type { NavIcon } from "@/components/staff/nav-icons";
 
-export type Section = "kitchen" | "tables" | "print" | "staff" | "account";
+export type Section = "dashboard" | "reports" | "kitchen" | "tables" | "print" | "staff" | "account";
 
 type Item = { key: Section | string; href: string; label: string; icon: NavIcon; needs?: Permission; soon?: boolean; external?: boolean };
 
 /** Everything that can appear in the sidebar. Each person only sees what their role allows. */
 const NAV: { title: string; items: Item[] }[] = [
+  {
+    title: "Insights",
+    items: [
+      { key: "dashboard", href: "/admin", label: "Dashboard", icon: "dashboard", needs: "reports.view" },
+      { key: "reports", href: "/admin/reports", label: "Sales reports", icon: "reports", needs: "reports.view" },
+    ],
+  },
   {
     title: "Operations",
     items: [{ key: "kitchen", href: "/kitchen", label: "Kitchen", icon: "kitchen", needs: "kitchen.view" }],
@@ -26,7 +33,6 @@ const NAV: { title: string; items: Item[] }[] = [
     items: [
       { key: "orders", href: "#", label: "Order history", icon: "orders", needs: "tables.manage", soon: true },
       { key: "menu", href: "#", label: "Menu editor", icon: "menu", needs: "tables.manage", soon: true },
-      { key: "reports", href: "#", label: "Sales reports", icon: "reports", needs: "tables.manage", soon: true },
     ],
   },
 ];

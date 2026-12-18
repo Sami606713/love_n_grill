@@ -78,9 +78,12 @@ async function main() {
   }
 
   await db.transaction(async (tx) => {
-    await tx.execute(
-      sql`TRUNCATE modifiers, modifier_groups, item_variants, menu_items, menu_categories, stations, delivery_zones, settings RESTART IDENTITY CASCADE`,
-    );
+    // Plain DELETEs (not TRUNCATE … CASCADE): a cascade would reach the order
+    // tables, which the database refuses to empty (orders are permanent).
+    for (const table of ["modifiers", "modifier_groups", "item_variants", "session_cart_items", "menu_items", "menu_categories", "stations", "delivery_zones", "settings"]) {
+      await tx.execute(sql.raw(`DELETE FROM ${table}`));
+      if (table !== "settings") await tx.execute(sql.raw(`SELECT setval(pg_get_serial_sequence('${table}', 'id'), 1, false)`));
+    }
 
     await tx.insert(s.settings).values({
       id: 1,

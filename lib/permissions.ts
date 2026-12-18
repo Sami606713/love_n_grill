@@ -15,7 +15,8 @@ export type Permission =
   | "tables.manage" // add / edit tables, codes, QR, print stands
   | "wifi.manage" // guest Wi-Fi settings
   | "staff.manage" // add / edit chefs, waiters, managers
-  | "staff.manage_admins"; // add / edit admins
+  | "staff.manage_admins" // add / edit admins
+  | "reports.view"; // dashboard, sales and revenue reports
 
 const ALL: Permission[] = [
   "kitchen.view",
@@ -29,6 +30,7 @@ const ALL: Permission[] = [
   "wifi.manage",
   "staff.manage",
   "staff.manage_admins",
+  "reports.view",
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
@@ -39,7 +41,7 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
 };
 
 export const ROLE_INFO: Record<Role, { label: string; description: string }> = {
-  admin: { label: "Admin", description: "Full access: kitchen, tables & QR, Wi-Fi, staff and other admins." },
+  admin: { label: "Admin", description: "Full access: dashboard, sales reports, kitchen, tables & QR, Wi-Fi, staff and other admins." },
   manager: { label: "Manager", description: "Everything except adding or changing admins." },
   chef: { label: "Chef", description: "Kitchen: accept orders, cook items, mark items sold out." },
   waiter: { label: "Waiter", description: "Serve ready orders, answer customer requests, close table visits." },
@@ -48,4 +50,4 @@ export const ROLE_INFO: Record<Role, { label: string; description: string }> = {
 export const can = (role: Role, permission: Permission) => ROLE_PERMISSIONS[role].includes(permission);
 
 /** Where each role lands after signing in. */
-export const homeFor = (role: Role) => (can(role, "tables.manage") ? "/admin/tables" : "/kitchen");
+export const homeFor = (role: Role) => (can(role, "reports.view") ? "/admin" : "/kitchen");

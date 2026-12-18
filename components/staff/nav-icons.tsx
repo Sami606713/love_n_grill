@@ -4,6 +4,9 @@ type P = SVGProps<SVGSVGElement>;
 const base = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 export const NAV_ICONS = {
+  dashboard: (p: P) => (
+    <svg {...base} {...p}><rect x="3" y="3" width="8" height="10" rx="1.5" /><rect x="13" y="3" width="8" height="6" rx="1.5" /><rect x="13" y="11" width="8" height="10" rx="1.5" /><rect x="3" y="15" width="8" height="6" rx="1.5" /></svg>
+  ),
   kitchen: (p: P) => (
     <svg {...base} {...p}><path d="M6 13.9A4 4 0 0 1 7.5 6a5 5 0 0 1 9 0A4 4 0 0 1 18 13.9V20H6v-6.1Z" /><path d="M6 17h12" /></svg>
   ),
