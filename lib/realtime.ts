@@ -20,7 +20,8 @@ const live: Live = (g.lngLive ??= { emitter: new EventEmitter().setMaxListeners(
 async function ensureListener() {
   if (live.client) return;
   live.connecting ??= (async () => {
-    const client = new Client({ connectionString: process.env.DATABASE_URL });
+    // LISTEN needs a direct (unpooled) connection. Neon on Vercel provides DATABASE_URL_UNPOOLED.
+    const client = new Client({ connectionString: process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL });
     client.on("notification", (msg) => {
       if (!msg.payload) return;
       try {

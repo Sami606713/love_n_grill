@@ -163,3 +163,5 @@ next-env.d.ts
 *.pem
 .DS_Store
 /build
+.env*
+!.env.example

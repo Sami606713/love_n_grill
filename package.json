@@ -16,6 +16,7 @@
     "db:seed-staff": "tsx scripts/seed-staff.ts"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.5",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.3",
     "pg": "^8.23.1",

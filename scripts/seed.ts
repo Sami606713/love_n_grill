@@ -67,7 +67,7 @@ const slugify = (v: string) =>
     .replace(/^-+|-+$/g, "");
 
 async function main() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const pool = new Pool({ connectionString: process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL });
   const db = drizzle(pool, { schema: s });
 
   const [{ count }] = (await db.execute(sql`SELECT COUNT(*)::int AS count FROM orders`)).rows as { count: number }[];
