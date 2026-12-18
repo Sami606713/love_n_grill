@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   Two brands, one system.
+   Components only use the semantic tokens below (bg, surface,
+   fg, accent…). Each brand supplies its own values through
+   [data-brand="grill"] / [data-brand="brew"].
+   ═══════════════════════════════════════════════════════════ */
+
+@theme inline {
+  --color-bg: var(--b-bg);
+  --color-surface: var(--b-surface);
+  --color-raised: var(--b-raised);
+  --color-line: var(--b-line);
+  --color-fg: var(--b-fg);
+  --color-muted: var(--b-muted);
+  --color-accent: var(--b-accent);
+  --color-accent-2: var(--b-accent-2);
+  --color-on-accent: var(--b-on-accent);
+  --color-danger: var(--b-danger);
+  --color-ok: var(--b-ok);
+
+  /* Brew pastels (also used for bubble-tea flavours) */
+  --color-taro: #b8a2e6;
+  --color-matcha: #9cc17c;
+  --color-mango: #f5b83d;
+  --color-berry: #f08fa8;
+  --color-cocoa: #8a5a3c;
+
+  --font-display: var(--b-font-display);
+  --font-sans: var(--b-font-sans);
+  --font-grill: var(--font-anton);
+  --font-brew: var(--font-fraunces);
+
+  --radius-card: var(--b-radius-card);
+  --radius-btn: var(--b-radius-btn);
+  --shadow-card: var(--b-shadow-card);
+  --shadow-pop: var(--b-shadow-pop);
+}
+
+@theme {
+  --text-mega: clamp(4.5rem, 17vw, 17rem);
+  --text-mega--line-height: 0.82;
+  --text-giant: clamp(3.5rem, 9vw, 8rem);
+  --text-giant--line-height: 0.9;
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-ember: ember 6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-steam: steam 3.5s ease-in-out infinite;
+  --animate-flicker: flicker 3s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --animate-wipe: wipe 0.55s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes ember {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translate3d(var(--drift, 30px), -110vh, 0) scale(0.3); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-18px) rotate(var(--r, 0deg)); }
+  }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(10px) scaleY(0.9); }
+    40% { opacity: 0.55; }
+    100% { opacity: 0; transform: translateY(-40px) scaleY(1.15); }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--b-accent) 60%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  @keyframes wipe {
+    from { clip-path: circle(0% at var(--x, 50%) var(--y, 0%)); }
+    to { clip-path: circle(150% at var(--x, 50%) var(--y, 0%)); }
+  }
+}
+
+/* ───────────── Love n' Grill: charcoal, flame, condensed type ───────────── */
+[data-brand="grill"] {
+  --b-bg: #0b0908;
+  --b-surface: #15110e;
+  --b-raised: #1f1813;
+  --b-line: #2f2620;
+  --b-fg: #f7efe5;
+  --b-muted: #a8978a;
+  --b-accent: #ff4d1a;
+  --b-accent-2: #ffb21a;
+  --b-on-accent: #0b0908;
+  --b-danger: #ff3b30;
+  --b-ok: #5fd07a;
+  --b-font-display: var(--font-anton), Impact, sans-serif;
+  --b-font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --b-radius-card: 14px;
+  --b-radius-btn: 10px;
+  --b-shadow-card: 0 0 0 1px rgba(255, 77, 26, 0.35), 0 18px 50px -18px rgba(255, 77, 26, 0.55);
+  --b-shadow-pop: 0 30px 80px -20px rgba(0, 0, 0, 0.9), 0 0 60px -10px rgba(255, 77, 26, 0.35);
+}
+
+/* ───────────── Love n' Brew: latte foam, espresso, soft serif ───────────── */
+[data-brand="brew"] {
+  --b-bg: #f3eadc;
+  --b-surface: #faf5ec;
+  --b-raised: #ffffff;
+  --b-line: #e3d4bf;
+  --b-fg: #2a1810;
+  --b-muted: #806654;
+  --b-accent: #3a2115;
+  --b-accent-2: #c9773c;
+  --b-on-accent: #f8f1e6;
+  --b-danger: #c2412d;
+  --b-ok: #4f8f45;
+  --b-font-display: var(--font-fraunces), Georgia, serif;
+  --b-font-sans: var(--font-dmsans), system-ui, sans-serif;
+  --b-radius-card: 28px;
+  --b-radius-btn: 999px;
+  --b-shadow-card: 0 24px 50px -24px rgba(58, 33, 21, 0.35);
+  --b-shadow-pop: 0 40px 90px -30px rgba(58, 33, 21, 0.45);
+}
+
+/* ───────────── Staff area: calm, professional dashboard ───────────── */
+[data-brand="staff"] {
+  --b-bg: #0d0b0a;
+  --b-surface: #151210;
+  --b-raised: #1c1815;
+  --b-line: #2a2420;
+  --b-fg: #f4eee7;
+  --b-muted: #978a80;
+  --b-accent: #ff5a1f;
+  --b-accent-2: #ffb21a;
+  --b-on-accent: #120c08;
+  --b-danger: #ff4d3d;
+  --b-ok: #4fd17a;
+  --b-font-display: var(--font-bricolage), system-ui, sans-serif;
+  --b-font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --b-radius-card: 16px;
+  --b-radius-btn: 10px;
+  --b-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --b-shadow-pop: 0 30px 80px -20px rgba(0, 0, 0, 0.85);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 9rem;
+    background: #0b0908;
+  }
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-brand] {
+    background: var(--b-bg);
+    color: var(--b-fg);
+    font-family: var(--b-font-sans);
+  }
+  [data-brand="grill"], [data-brand="staff"] { color-scheme: dark; }
+  [data-brand="brew"] { color-scheme: light; }
+
+  [data-brand] :is(h1, h2, h3, h4) {
+    font-family: var(--b-font-display);
+    text-wrap: balance;
+  }
+  [data-brand="grill"] :is(h1, h2, h3, h4) {
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 0.92;
+  }
+  [data-brand="staff"] :is(h1, h2, h3, h4) {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  [data-brand="brew"] :is(h1, h2, h3, h4) {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+  }
+  [data-brand="brew"] em {
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  }
+
+  /* Browser autofill paints inputs grey/yellow; keep them on-theme. */
+  [data-brand] input:-webkit-autofill,
+  [data-brand] input:-webkit-autofill:hover,
+  [data-brand] input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--b-fg);
+    box-shadow: 0 0 0 1000px var(--b-bg) inset;
+    caret-color: var(--b-fg);
+    transition: background-color 9999s ease-out;
+  }
+
+  ::selection {
+    background: var(--b-accent);
+    color: var(--b-on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--b-accent-2);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--b-font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--b-accent);
+  }
+  [data-brand="brew"] .eyebrow { color: var(--b-accent-2); }
+
+  /* Film grain over big dark areas */
+  .grain::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Hollow display text (grill hero) */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--b-fg) 35%, transparent);
+}
+
+/* Café arch frame (brew) */
+@utility arch {
+  border-radius: 999px 999px var(--b-radius-card) var(--b-radius-card);
+}
+
+/* Ticket edge with side notches (grill deals) */
+@utility ticket {
+  mask:
+    radial-gradient(circle 14px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

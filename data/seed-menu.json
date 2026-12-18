@@ -1,0 +1,2249 @@
+[
+ {
+  "name": "Pizzas",
+  "icon": "🍕",
+  "items": [
+   {
+    "spicy": false,
+    "name": "Chicken Tikka",
+    "variants": [
+     {
+      "label": "Small",
+      "price": 810
+     },
+     {
+      "label": "Medium",
+      "price": 1210
+     },
+     {
+      "label": "Large",
+      "price": 1760
+     },
+     {
+      "label": "XL",
+      "price": 2299
+     }
+    ],
+    "desc": "Freshly made every day with premium chicken toppings.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": true,
+    "tag": "Classic",
+    "id": "pz-ctikka",
+    "image": "/uploads/chicken-tiva.jpg"
+   },
+   {
+    "spicy": true,
+    "name": "Chicken Fajita",
+    "variants": [
+     {
+      "label": "Small",
+      "price": 810
+     },
+     {
+      "label": "Medium",
+      "price": 1210
+     },
+     {
+      "label": "Large",
+      "price": 1760
+     },
+     {
+      "label": "XL",
+      "price": 2299
+     }
+    ],
+    "desc": "Classic fajita flavours on a fresh pizza base.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": false,
+    "tag": "Classic",
+    "id": "pz-cfajita",
+    "image": "/uploads/chicken-fajita.jpg"
+   },
+   {
+    "id": "pz-cgold",
+    "name": "Cheese Gold",
+    "desc": "Only cheese inside — pure golden cheesy bliss.",
+    "tag": "Cheese Lover",
+    "image": "/uploads/cheese-gold1.jpg",
+    "popular": false,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "Small",
+      "price": 810
+     },
+     {
+      "label": "Medium",
+      "price": 1210
+     },
+     {
+      "label": "Large",
+      "price": 1760
+     },
+     {
+      "label": "XL",
+      "price": 1999
+     }
+    ],
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "spicy": true,
+    "name": "Hot & Spicy",
+    "variants": [
+     {
+      "label": "Small",
+      "price": 810
+     },
+     {
+      "label": "Medium",
+      "price": 1210
+     },
+     {
+      "label": "Large",
+      "price": 1760
+     },
+     {
+      "label": "XL",
+      "price": 2299
+     }
+    ],
+    "desc": "Fiery spice blend on a crispy base for heat lovers.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": false,
+    "tag": "Spicy",
+    "id": "pz-hotspicy",
+    "image": "/uploads/hot-spicy.jpg"
+   },
+   {
+    "spicy": true,
+    "name": "Peri-Peri",
+    "variants": [
+     {
+      "label": "Small",
+      "price": 860
+     },
+     {
+      "label": "Medium",
+      "price": 1260
+     },
+     {
+      "label": "Large",
+      "price": 1860
+     },
+     {
+      "label": "XL",
+      "price": 2350
+     }
+    ],
+    "desc": "Tangy peri-peri sauce with juicy chicken bites.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": true,
+    "tag": "Spicy",
+    "id": "pz-periperi",
+    "image": "/uploads/peri-peri.jpg"
+   },
+   {
+    "spicy": false,
+    "name": "Chicken Supreme",
+    "variants": [
+     {
+      "label": "Small",
+      "price": 860
+     },
+     {
+      "label": "Medium",
+      "price": 1260
+     },
+     {
+      "label": "Large",
+      "price": 1860
+     },
+     {
+      "label": "XL",
+      "price": 2350
+     }
+    ],
+    "desc": "Loaded supreme pizza with generous chicken topping.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": false,
+    "tag": "Premium",
+    "id": "pz-csupreme",
+    "image": "/uploads/chicken-supreme.jpg"
+   },
+   {
+    "spicy": true,
+    "name": "Kebab-Stuff",
+    "variants": [
+     {
+      "label": "Medium",
+      "price": 1360
+     },
+     {
+      "label": "Large",
+      "price": 1960
+     },
+     {
+      "label": "XL",
+      "price": 2399
+     }
+    ],
+    "desc": "Stuffed with spiced kebab filling and melted cheese.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": false,
+    "tag": "Special",
+    "id": "pz-kebabstuff",
+    "image": "/uploads/kebab-stuff.jpg"
+   },
+   {
+    "spicy": false,
+    "name": "Beef Pizza",
+    "variants": [
+     {
+      "label": "Medium",
+      "price": 1360
+     },
+     {
+      "label": "Large",
+      "price": 1960
+     },
+     {
+      "label": "XL",
+      "price": 2399
+     }
+    ],
+    "desc": "Rich seasoned beef with mozzarella on a hand-tossed base.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": false,
+    "tag": "Special",
+    "id": "pz-beef",
+    "image": "/uploads/beef-pizza.jpg"
+   },
+   {
+    "spicy": true,
+    "name": "Legend Muglai",
+    "variants": [
+     {
+      "label": "Medium",
+      "price": 1360
+     },
+     {
+      "label": "Large",
+      "price": 1960
+     },
+     {
+      "label": "XL",
+      "price": 2299
+     }
+    ],
+    "desc": "Mughlai spiced toppings with aromatic herbs and cheese.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": true,
+    "tag": "Special",
+    "id": "pz-legendmuglai",
+    "image": "/uploads/mughlai-pizza.jpg"
+   },
+   {
+    "spicy": false,
+    "name": "Pizza Place",
+    "variants": [
+     {
+      "label": "Medium",
+      "price": 1360
+     },
+     {
+      "label": "Large",
+      "price": 1960
+     },
+     {
+      "label": "XL",
+      "price": 2299
+     }
+    ],
+    "desc": "Our signature house pizza — a true crowd pleaser.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": true,
+    "tag": "House Favourite",
+    "id": "pz-place",
+    "image": "/uploads/pizza-place.jpg"
+   },
+   {
+    "spicy": false,
+    "name": "Crown-Crust",
+    "variants": [
+     {
+      "label": "Medium",
+      "price": 1360
+     },
+     {
+      "label": "Large",
+      "price": 1960
+     },
+     {
+      "label": "XL",
+      "price": 2299
+     }
+    ],
+    "desc": "Crown crust stuffed with cheese for a royal treat.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": false,
+    "tag": "Special",
+    "id": "pz-crown",
+    "image": "/uploads/crown-crust.jpg"
+   },
+   {
+    "spicy": false,
+    "name": "Pizzasta",
+    "variants": [
+     {
+      "label": "Medium",
+      "price": 1360
+     },
+     {
+      "label": "Large",
+      "price": 1960
+     },
+     {
+      "label": "XL",
+      "price": 2399
+     }
+    ],
+    "desc": "A unique fusion of pizza and pasta flavours in every bite.",
+    "addons": [
+     {
+      "label": "Extra Chicken",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 110
+       },
+       {
+        "label": "Medium",
+        "price": 170
+       },
+       {
+        "label": "Large",
+        "price": 310
+       },
+       {
+        "label": "XL",
+        "price": 410
+       }
+      ]
+     },
+     {
+      "label": "Extra Cheese",
+      "variantPrices": [
+       {
+        "label": "Small",
+        "price": 130
+       },
+       {
+        "label": "Medium",
+        "price": 230
+       },
+       {
+        "label": "Large",
+        "price": 330
+       },
+       {
+        "label": "XL",
+        "price": 430
+       }
+      ]
+     }
+    ],
+    "popular": false,
+    "tag": "Fusion",
+    "id": "pz-pizzasta",
+    "image": "/uploads/pizzasta.jpg.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Beef Burgers",
+  "icon": "🍔",
+  "items": [
+   {
+    "spicy": false,
+    "price": 1199,
+    "name": "BBQ Beef (Special)",
+    "desc": "Our special BBG beef burger — bold, juicy, unforgettable.",
+    "addons": [
+     {
+      "label": "Extra Base",
+      "price": 310
+     },
+     {
+      "label": "Extra Cheese Slice",
+      "price": 160
+     }
+    ],
+    "popular": true,
+    "tag": "Chef's Special",
+    "id": "bb-bbg",
+    "image": "/uploads/bbg-burger.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 760,
+    "name": "Grill Beef Burger",
+    "desc": "Flame-grilled beef patty with fresh toppings.",
+    "addons": [
+     {
+      "label": "Extra Base",
+      "price": 310
+     },
+     {
+      "label": "Extra Cheese Slice",
+      "price": 160
+     }
+    ],
+    "popular": false,
+    "tag": "Grilled",
+    "id": "bb-grill",
+    "image": "/uploads/grill-beef-burger.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 760,
+    "name": "Beef Mushroom",
+    "desc": "Juicy beef with sautéed mushrooms and creamy sauce.",
+    "addons": [
+     {
+      "label": "Extra Base",
+      "price": 310
+     },
+     {
+      "label": "Extra Cheese Slice",
+      "price": 160
+     }
+    ],
+    "popular": false,
+    "tag": "Classic",
+    "id": "bb-mushroom",
+    "image": "/uploads/beef-mashroom-burger.jpeg"
+   },
+   {
+    "spicy": true,
+    "price": 760,
+    "name": "Beef Jalapeño",
+    "desc": "Beef patty loaded with jalapeños and spicy sauce.",
+    "addons": [
+     {
+      "label": "Extra Base",
+      "price": 310
+     },
+     {
+      "label": "Extra Cheese Slice",
+      "price": 160
+     }
+    ],
+    "popular": false,
+    "tag": "Spicy",
+    "id": "bb-jalapeno",
+    "image": "/uploads/beef-jalapeno.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Chicken Burgers",
+  "icon": "🍗",
+  "items": [
+   {
+    "id": "cb-fillet",
+    "name": "Fillet Burger",
+    "desc": "Crispy chicken fillet with BBQ sauce on a toasted bun.",
+    "price": 599,
+    "tag": "BBQ Sauce",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/fillet-burger.jpeg"
+   },
+   {
+    "id": "cb-thunder",
+    "name": "Classic Thunder",
+    "desc": "Double smash patty, aged cheddar, tangy pickles, toasted sesame bun.",
+    "price": 599,
+    "tag": "Best Seller",
+    "popular": true,
+    "spicy": true,
+    "image": "/uploads/classic-thunder.jpeg"
+   },
+   {
+    "id": "cb-zinger",
+    "name": "Zinger",
+    "desc": "Spicy crispy zinger chicken in a soft bun with mayo.",
+    "price": 520,
+    "tag": "Hot Pick",
+    "popular": false,
+    "spicy": true,
+    "image": "/uploads/zinger.jpeg"
+   },
+   {
+    "id": "cb-double",
+    "name": "Double Decker",
+    "desc": "Double-stacked chicken degger burger for big appetites.",
+    "price": 750,
+    "tag": "Double",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/double-degger.jpeg"
+   },
+   {
+    "id": "cb-crispo",
+    "name": "Crispo Burger",
+    "desc": "Ultra-crispy chicken with signature crispo seasoning.",
+    "price": 460,
+    "tag": "Crunchy",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/crispo-burger.jpeg"
+   },
+   {
+    "id": "cb-kids",
+    "name": "Kid's Burger",
+    "desc": "A smaller, milder burger perfect for the little ones.",
+    "price": 460,
+    "tag": "Kids",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/kids-burger.jpeg"
+   },
+   {
+    "id": "cb-fish",
+    "name": "Fish Burger",
+    "desc": "Crispy battered fish fillet with tartar sauce.",
+    "price": 760,
+    "tag": "Seafood",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/fish-burger.png"
+   }
+  ]
+ },
+ {
+  "name": "Wraps",
+  "icon": "🌯",
+  "items": [
+   {
+    "id": "wr-twister",
+    "name": "Twister Wrap",
+    "desc": "Crispy chicken twisted in a soft tortilla with fresh veggies.",
+    "price": 499,
+    "tag": "Classic",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/twister-wrap.jpeg"
+   },
+   {
+    "id": "wr-crunchy",
+    "name": "Crunchy Wrap",
+    "desc": "Extra crunchy filling wrapped in a warm toasted tortilla.",
+    "price": 550,
+    "tag": "Crunchy",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/crunchy-wrap.jpeg"
+   },
+   {
+    "id": "wr-lovegrill",
+    "name": "Love N' Grill",
+    "desc": "Special grilled wrap bursting with smoky flavours.",
+    "price": 599,
+    "tag": "Special Wrap",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/love-n-grill-wrap.jpeg"
+   },
+   {
+    "id": "wr-bbqcheese",
+    "name": "BBQ Cheese Wrap",
+    "desc": "Cheesy BBQ chicken wrapped and toasted to perfection.",
+    "price": 550,
+    "tag": "Cheesy",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/bbq-cheese-wrap.jpeg"
+   },
+   {
+    "id": "wr-tikka",
+    "name": "Tikka Roll Paratha",
+    "desc": "Spiced tikka chicken rolled in a flaky soft paratha.",
+    "price": 399,
+    "tag": "Desi",
+    "popular": true,
+    "spicy": true,
+    "image": "/uploads/tikka-roll-paratha.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Wings",
+  "icon": "🍗",
+  "items": [
+   {
+    "id": "wg-crispo",
+    "name": "Crispo Wings",
+    "desc": "Ultra-crispy fried wings with our signature crispo seasoning.",
+    "tag": "Crispy",
+    "popular": true,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "6 Pcs",
+      "price": 499
+     },
+     {
+      "label": "12 Pcs",
+      "price": 899
+     }
+    ],
+    "image": "/uploads/crispo-wings.jpg"
+   },
+   {
+    "id": "wg-bbq",
+    "name": "BBQ Wings",
+    "desc": "Smoky BBQ glazed wings cooked to sticky perfection.",
+    "tag": "BBQ",
+    "popular": false,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "6 Pcs",
+      "price": 499
+     },
+     {
+      "label": "12 Pcs",
+      "price": 899
+     }
+    ],
+    "image": "/uploads/bbq-wings.jpg"
+   },
+   {
+    "id": "wg-oven",
+    "name": "Oven Baked Wings",
+    "desc": "Healthier oven-baked wings with a tender juicy inside.",
+    "tag": "Baked",
+    "popular": false,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "6 Pcs",
+      "price": 450
+     },
+     {
+      "label": "12 Pcs",
+      "price": 850
+     }
+    ],
+    "image": "/uploads/baked-wings.jpg"
+   },
+   {
+    "id": "chicken-strips",
+    "name": "Chicken Strips",
+    "desc": "Crispy chicken strips (6 pcs)",
+    "tag": "",
+    "image": "",
+    "price": 850,
+    "popular": false,
+    "spicy": false
+   }
+  ]
+ },
+ {
+  "name": "Fries",
+  "icon": "🍟",
+  "items": [
+   {
+    "id": "fr-plain",
+    "name": "Plain Fries",
+    "desc": "Classic golden crispy fries salted to perfection.",
+    "tag": "Classic",
+    "popular": false,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "Med",
+      "price": 349
+     },
+     {
+      "label": "Family",
+      "price": 450
+     }
+    ],
+    "image": "/uploads/simple-fries.jpeg"
+   },
+   {
+    "id": "fr-masala",
+    "name": "Masala Fries",
+    "desc": "Golden fries tossed in our special masala spice blend.",
+    "tag": "Spiced",
+    "popular": true,
+    "spicy": true,
+    "variants": [
+     {
+      "label": "Med",
+      "price": 399
+     },
+     {
+      "label": "Family",
+      "price": 499
+     }
+    ],
+    "image": "/uploads/masala-fries.jpeg"
+   },
+   {
+    "id": "fr-mayo",
+    "name": "Mayo Fries",
+    "desc": "Crispy fries drizzled with creamy garlic mayo.",
+    "tag": "Creamy",
+    "popular": false,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "Med",
+      "price": 449
+     },
+     {
+      "label": "Family",
+      "price": 549
+     }
+    ],
+    "image": "/uploads/mayo-fries.jpeg"
+   },
+   {
+    "id": "fr-loaded",
+    "name": "Loaded Fries",
+    "desc": "Fully loaded fries with toppings, sauce and cheese.",
+    "price": 649,
+    "tag": "Loaded",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/loaded-fries.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Nuggets & Shots",
+  "icon": "🍗",
+  "items": [
+   {
+    "id": "ng-6",
+    "name": "Nuggets 6 Pcs",
+    "desc": "Golden crispy chicken nuggets — a timeless classic.",
+    "price": 449,
+    "tag": "Classic",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/nuggets-6pcs.jpeg"
+   },
+   {
+    "id": "ng-12",
+    "name": "Nuggets 12 Pcs",
+    "desc": "Double the nuggets, double the fun.",
+    "price": 899,
+    "tag": "Family",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/nuggets-12pcs.jpeg"
+   },
+   {
+    "id": "hs-6",
+    "name": "Hot Shot 6 Pcs",
+    "desc": "Spicy hot shots with a fiery crunch.",
+    "price": 599,
+    "tag": "Hot",
+    "popular": false,
+    "spicy": true,
+    "image": "/uploads/hotshot-6pcs.jpeg"
+   },
+   {
+    "id": "hs-12",
+    "name": "Hot Shot 12 Pcs",
+    "desc": "Go big with a dozen fiery hot shots.",
+    "price": 750,
+    "tag": "Hot",
+    "popular": true,
+    "spicy": true,
+    "image": "/uploads/hotshot-12pcs.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Broast",
+  "icon": "🍖",
+  "items": [
+   {
+    "id": "br-inj2",
+    "name": "Injected Broast 2 Pcs",
+    "desc": "Flavour-injected deep-fried broast, juicy and crispy.",
+    "price": 720,
+    "tag": "Classic",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/injected-broast-2pcs.jpeg"
+   },
+   {
+    "id": "br-inj3",
+    "name": "Injected Broast 3 Pcs",
+    "desc": "Flavour-injected broast for a hearty meal.",
+    "price": 899,
+    "tag": "Classic",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/injected-broast-3pcs.jpeg"
+   },
+   {
+    "id": "br-inj5",
+    "name": "Injected Broast 5 Pcs",
+    "desc": "Family-sized injected broast platter.",
+    "price": 1499,
+    "tag": "Family",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/injected-broast-5pcs.jpeg"
+   },
+   {
+    "id": "br-jal1",
+    "name": "Jalapeño Broast 1 Pc",
+    "desc": "Spicy jalapeño-marinated broast, crispy and fiery.",
+    "price": 720,
+    "tag": "Spicy",
+    "popular": false,
+    "spicy": true,
+    "image": "/uploads/jalapeno-broast-1pc.jpeg"
+   },
+   {
+    "id": "br-jal3",
+    "name": "Jalapeño Broast 3 Pcs",
+    "desc": "3 pieces of spicy jalapeño broast.",
+    "price": 899,
+    "tag": "Spicy",
+    "popular": false,
+    "spicy": true,
+    "image": "/uploads/jalapeno-broast-3pcs.jpeg"
+   },
+   {
+    "id": "br-jal5",
+    "name": "Jalapeño Broast 5 Pcs",
+    "desc": "5-piece jalapeño broast platter for spice lovers.",
+    "price": 1499,
+    "tag": "Spicy",
+    "popular": false,
+    "spicy": true,
+    "image": "/uploads/jalapeno-broast-5pcs.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Fish Meal",
+  "icon": "🐟",
+  "items": [
+   {
+    "id": "fm-fillet",
+    "name": "Fish Fillet",
+    "desc": "Crispy golden fish fillet served with fries and a chilled drink.",
+    "price": 1850,
+    "tag": "Combo",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/fish-fillet.jpg"
+   }
+  ]
+ },
+ {
+  "name": "Pasta",
+  "icon": "🍝",
+  "items": [
+   {
+    "id": "pa-alfredo",
+    "name": "Alfredo Pasta",
+    "desc": "Creamy classic Alfredo sauce tossed with perfectly cooked pasta.",
+    "price": 999,
+    "tag": "Creamy",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/alfredo-pasta.jpeg"
+   },
+   {
+    "id": "pa-rich",
+    "name": "Rich Creamy Pasta",
+    "desc": "Indulgently rich and creamy pasta with herbs.",
+    "price": 899,
+    "tag": "Rich",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/creamy-pasta.jpeg"
+   },
+   {
+    "id": "pa-crunchy",
+    "name": "Crunchy Pasta",
+    "desc": "Pasta with a delightful crunchy topping and tangy sauce.",
+    "price": 899,
+    "tag": "Unique",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/crunchy-pasta.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Rice",
+  "icon": "🍚",
+  "items": [
+   {
+    "id": "ri-plain",
+    "name": "Plain Rice",
+    "desc": "Fluffy steamed plain rice, perfect as a side.",
+    "price": 449,
+    "tag": "Side",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/plain-rice.jpeg"
+   },
+   {
+    "id": "ri-garlic",
+    "name": "Garlic Rice",
+    "desc": "Aromatic garlic-infused rice with a rich buttery flavour.",
+    "price": 449,
+    "tag": "Aromatic",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/garlic-rice.jpeg"
+   },
+   {
+    "id": "ri-egg",
+    "name": "Egg Fried Rice",
+    "desc": "Wok-fried rice with scrambled eggs and seasoning.",
+    "price": 499,
+    "tag": "Wok Fried",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/egg-fried-rice.jpeg"
+   },
+   {
+    "id": "ri-masala",
+    "name": "Masala Rice",
+    "desc": "Spiced masala rice packed with flavour and aroma.",
+    "price": 499,
+    "tag": "Spiced",
+    "popular": false,
+    "spicy": true,
+    "image": "/uploads/masala-rice.jpeg"
+   },
+   {
+    "id": "chicken-fried-rice",
+    "name": "Chicken Fried Rice",
+    "desc": "Wok-fried rice with tender chicken pieces",
+    "tag": "",
+    "image": "/uploads/garlic-rice.jpeg",
+    "price": 599,
+    "popular": false,
+    "spicy": false
+   }
+  ]
+ },
+ {
+  "name": "Noodles",
+  "icon": "🍜",
+  "items": [
+   {
+    "id": "nd-chicken",
+    "name": "Chicken Chowmins",
+    "desc": "Stir-fried noodles with tender chicken and fresh veggies.",
+    "price": 899,
+    "tag": "Popular",
+    "popular": true,
+    "spicy": true,
+    "image": "/uploads/chicken-chowmin.jpg"
+   },
+   {
+    "id": "nd-veg",
+    "name": "Vegetable Chowmins",
+    "desc": "Stir-fried noodles loaded with fresh colourful vegetables.",
+    "price": 799,
+    "tag": "Veggie",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/veg-chowmin.jpg"
+   }
+  ]
+ },
+ {
+  "name": "Soups",
+  "icon": "🥣",
+  "items": [
+   {
+    "id": "sp-corn",
+    "name": "Corn Soup",
+    "desc": "Sweet and savoury corn soup, warm and comforting.",
+    "tag": "Warm",
+    "popular": false,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "Med",
+      "price": 399
+     },
+     {
+      "label": "Family",
+      "price": 999
+     }
+    ],
+    "image": "/uploads/corn-soup.jpeg"
+   },
+   {
+    "id": "sp-special",
+    "name": "Special Soup",
+    "desc": "Chef's special soup loaded with chicken and fresh vegetables.",
+    "tag": "Chef's Special",
+    "popular": true,
+    "spicy": false,
+    "variants": [
+     {
+      "label": "Med",
+      "price": 499
+     },
+     {
+      "label": "Family",
+      "price": 1350
+     }
+    ],
+    "image": "/uploads/special-soup.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Cold Drinks",
+  "icon": "🥤",
+  "items": [
+   {
+    "id": "cold-can",
+    "name": "Can (Pepsi/Coke/Fanta)",
+    "desc": "330ml can",
+    "tag": "",
+    "image": "",
+    "price": 130,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "cold-500ml",
+    "name": "500ml Bottle",
+    "desc": "500ml cold drink",
+    "tag": "",
+    "image": "",
+    "price": 150,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "cold-1l",
+    "name": "1 Liter Bottle",
+    "desc": "1 liter cold drink",
+    "tag": "",
+    "image": "",
+    "price": 170,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "cold-1-5l",
+    "name": "1.5 Liter Bottle",
+    "desc": "1.5 liter cold drink",
+    "tag": "Best Value",
+    "image": "",
+    "price": 230,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "cold-water-lg",
+    "name": "Large Water",
+    "desc": "Large mineral water",
+    "tag": "",
+    "image": "",
+    "price": 130,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "cold-water-sm",
+    "name": "Small Water",
+    "desc": "Small mineral water",
+    "tag": "",
+    "image": "",
+    "price": 60,
+    "popular": false,
+    "spicy": false
+   }
+  ]
+ },
+ {
+  "name": "Drinks",
+  "icon": "🥤",
+  "items": [
+   {
+    "spicy": false,
+    "price": 350,
+    "name": "Americano (Hot)",
+    "desc": "Classic rich espresso with hot water — bold and smooth.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": false,
+    "tag": "Hot Coffee",
+    "id": "dr-americano-hot",
+    "image": "/uploads/americano.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 499,
+    "name": "Latte (Hot)",
+    "desc": "Espresso with steamed milk — creamy and comforting.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": true,
+    "tag": "Hot Coffee",
+    "id": "dr-latte-hot",
+    "image": "/uploads/hot-latte.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 399,
+    "name": "Cappuccino",
+    "desc": "Espresso topped with thick frothy milk foam.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": false,
+    "tag": "Hot Coffee",
+    "id": "dr-cappuccino",
+    "image": "/uploads/cappuccino.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 399,
+    "name": "Espresso",
+    "desc": "Pure concentrated espresso shot — intense and rich.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": false,
+    "tag": "Hot Coffee",
+    "id": "dr-espresso",
+    "image": "/uploads/espresso.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 550,
+    "name": "Ice Latte",
+    "desc": "Chilled espresso with milk and ice — refreshing pick-me-up.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": false,
+    "tag": "Cold Coffee",
+    "id": "dr-icelatte",
+    "image": "/uploads/iced-latte.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 497,
+    "name": "Ice Latte (Flavoured)",
+    "desc": "Ice latte with caramel, vanilla, or hazelnut flavour.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "flavors": [
+     "Caramel",
+     "Vanilla",
+     "Hazelnut"
+    ],
+    "popular": false,
+    "tag": "Cold Coffee",
+    "id": "dr-icelatte-flavor",
+    "image": "/uploads/iced-latte-flavoured-.jpeg",
+    "flavorRequired": true
+   },
+   {
+    "spicy": false,
+    "price": 399,
+    "name": "Feppachino",
+    "desc": "Our signature blended cold coffee — creamy and indulgent.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": true,
+    "tag": "Cold Coffee",
+    "id": "dr-feppachino",
+    "image": "/uploads/feppachino.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 399,
+    "name": "Freddo Espresso",
+    "desc": "Cold Greek-style shaken espresso over ice.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": false,
+    "tag": "Cold Coffee",
+    "id": "dr-freddo",
+    "image": "/uploads/freddo-espresso.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 350,
+    "name": "Ice Americano / Black",
+    "desc": "Cold brew black coffee — bold and refreshing.",
+    "addons": [
+     {
+      "label": "Extra pump of Caramel",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Hazelnut",
+      "price": 120
+     },
+     {
+      "label": "Extra pump of Vanilla",
+      "price": 120
+     }
+    ],
+    "popular": false,
+    "tag": "Cold Coffee",
+    "id": "dr-americano-cold",
+    "image": "/uploads/iced-americano.jpeg"
+   },
+   {
+    "id": "dr-mintmarg",
+    "name": "Mint Margarita",
+    "desc": "Tangy fresh mint margarita mocktail.",
+    "price": 299,
+    "tag": "Bar Section",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/mint-margarita.jpeg"
+   },
+   {
+    "spicy": false,
+    "price": 450,
+    "name": "Bubble Tea",
+    "desc": "Refreshing iced tea paired with our signature chewy tapioca pearls.",
+    "flavors": [
+     "Pineapple",
+     "Blueberry",
+     "Peach",
+     "Mango",
+     "Green Apple",
+     "Redbull",
+     "Honeydew",
+     "Raspberry",
+     "Strawberry"
+    ],
+    "popular": true,
+    "tag": "Bar Section",
+    "id": "dr-bubble",
+    "image": "/uploads/bubble-tea.jpeg",
+    "flavorRequired": true
+   },
+   {
+    "spicy": false,
+    "price": 599,
+    "name": "Milk Bubble Tea",
+    "desc": "A rich, creamy blend of sweetened milk tea and classic boba.",
+    "flavors": [
+     "Taro",
+     "Banana",
+     "Coconut",
+     "Blueberry",
+     "Mango",
+     "Strawberry",
+     "Chocolate"
+    ],
+    "popular": false,
+    "tag": "Bar Section",
+    "id": "dr-milkbubble",
+    "image": "/uploads/milk-bubble-tea.jpeg",
+    "flavorRequired": true
+   },
+   {
+    "spicy": false,
+    "price": 450,
+    "name": "Chillers",
+    "desc": "Icy, blended beverages for a vibrant burst of refreshment.",
+    "addons": [],
+    "flavors": [
+     "Blueberry",
+     "Mango",
+     "Red Grapefruit",
+     "Raspberry"
+    ],
+    "popular": false,
+    "tag": "Bar Section",
+    "id": "dr-chillers",
+    "image": "/uploads/chillers.jpeg",
+    "flavorRequired": true
+   },
+   {
+    "spicy": false,
+    "price": 550,
+    "name": "Ice-Cream Shakes",
+    "desc": "Thick, hand-spun shakes crafted with premium ice cream.",
+    "flavors": [
+     "Mango",
+     "Strawberry",
+     "Chocolate",
+     "Vanilla",
+     "Pista",
+     "Kulfa",
+     "Strawberry Cheesecake",
+     "Butter Scotch",
+     "Cotton Candy"
+    ],
+    "popular": false,
+    "tag": "Bar Section",
+    "id": "dr-icecream-shake",
+    "image": "/uploads/icecream-shakes.jpeg",
+    "flavorRequired": true
+   }
+  ]
+ },
+ {
+  "name": "Ice Cream",
+  "icon": "🍦",
+  "items": [
+   {
+    "id": "ic-vanilla",
+    "name": "Vanilla",
+    "desc": "Classic creamy vanilla scoop.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 120
+     },
+     {
+      "label": "Double",
+      "price": 200
+     },
+     {
+      "label": "Triple",
+      "price": 300
+     }
+    ],
+    "tag": "Classic",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/vanilla-icecream.jpeg"
+   },
+   {
+    "id": "ic-strawberry",
+    "name": "Strawberry",
+    "desc": "Fresh strawberry flavour ice cream.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 120
+     },
+     {
+      "label": "Double",
+      "price": 200
+     },
+     {
+      "label": "Triple",
+      "price": 300
+     }
+    ],
+    "tag": "Fruity",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/strawberry-icecream.jpeg"
+   },
+   {
+    "id": "ic-mango",
+    "name": "Mango",
+    "desc": "Sweet tropical mango ice cream.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 120
+     },
+     {
+      "label": "Double",
+      "price": 200
+     },
+     {
+      "label": "Triple",
+      "price": 300
+     }
+    ],
+    "tag": "Fruity",
+    "popular": true,
+    "spicy": false,
+    "image": "/uploads/mango-icecream.jpeg"
+   },
+   {
+    "id": "ic-chocolate",
+    "name": "Chocolate",
+    "desc": "Rich dark chocolate ice cream.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 120
+     },
+     {
+      "label": "Double",
+      "price": 200
+     },
+     {
+      "label": "Triple",
+      "price": 300
+     }
+    ],
+    "tag": "Classic",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/chocolate-icecream.jpeg"
+   },
+   {
+    "id": "ic-caramel",
+    "name": "Caramel",
+    "desc": "Buttery smooth caramel ice cream.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 120
+     },
+     {
+      "label": "Double",
+      "price": 200
+     },
+     {
+      "label": "Triple",
+      "price": 300
+     }
+    ],
+    "tag": "Sweet",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/caramel-icecream.jpeg"
+   },
+   {
+    "id": "ic-pista",
+    "name": "Pista",
+    "desc": "Pistachio flavoured premium ice cream.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 120
+     },
+     {
+      "label": "Double",
+      "price": 200
+     },
+     {
+      "label": "Triple",
+      "price": 300
+     }
+    ],
+    "tag": "Premium",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/pista-icecream.jpeg"
+   },
+   {
+    "id": "ic-cheesecake",
+    "name": "S. Cheese Cake",
+    "desc": "Strawberry cheesecake flavoured ice cream.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 150
+     },
+     {
+      "label": "Double",
+      "price": 299
+     },
+     {
+      "label": "Triple",
+      "price": 420
+     }
+    ],
+    "tag": "Special",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/cheese-cake.jpeg"
+   },
+   {
+    "id": "ic-butterscotch",
+    "name": "Butter Scotch",
+    "desc": "Classic butterscotch crunch ice cream.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 150
+     },
+     {
+      "label": "Double",
+      "price": 299
+     },
+     {
+      "label": "Triple",
+      "price": 420
+     }
+    ],
+    "tag": "Classic",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/butter-scotch.jpeg"
+   },
+   {
+    "id": "ic-cotton",
+    "name": "Cotton Candy",
+    "desc": "Fun and fluffy cotton candy flavour.",
+    "variants": [
+     {
+      "label": "Single",
+      "price": 150
+     },
+     {
+      "label": "Double",
+      "price": 299
+     },
+     {
+      "label": "Triple",
+      "price": 420
+     }
+    ],
+    "tag": "Fun",
+    "popular": false,
+    "spicy": false,
+    "image": "/uploads/cotton-candy.jpeg"
+   }
+  ]
+ },
+ {
+  "name": "Desserts",
+  "icon": "🧇",
+  "items": [
+   {
+    "spicy": false,
+    "price": 650,
+    "name": "Bubble Waffle",
+    "desc": "Crispy, golden waffles with soft, fluffy bubbles and decadent toppings.",
+    "addons": [
+     {
+      "label": "Extra Scoop of Ice Cream",
+      "price": 120
+     }
+    ],
+    "flavors": [
+     "Vanilla",
+     "Chocolate",
+     "Pista",
+     "Caramel",
+     "Strawberry",
+     "Kulfa",
+     "Butterscotch",
+     "Cotton Candy",
+     "Strawberry Cheese Cake"
+    ],
+    "popular": true,
+    "tag": "Signature",
+    "id": "ds-waffle",
+    "image": "/uploads/bubble-waffle2.jpg",
+    "flavorRequired": true
+   }
+  ]
+ },
+ {
+  "name": "Deals",
+  "icon": "🎁",
+  "items": [
+   {
+    "id": "shogal-mela",
+    "name": "Shogal Mela",
+    "desc": "2 Large Pizzas (Regular Flavour) + 4 Zinger Burgers + 1.5L Drink",
+    "tag": "",
+    "image": "/uploads/party-deal.jpeg",
+    "price": 4400,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "broken-heart",
+    "name": "Broken Heart",
+    "desc": "1 Special Pasta + 1 Small Pizza + 1 Liter Drink",
+    "tag": "",
+    "image": "",
+    "price": 1650,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "patchup",
+    "name": "Patchup",
+    "desc": "2 Pcs Breast + Plain Fries Medium + 1 NR Drink",
+    "tag": "",
+    "image": "",
+    "price": 1050,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "love-special",
+    "name": "Love Special",
+    "desc": "2 Medium Pizzas (Regular Flavour) + 1.5L Drink",
+    "tag": "Popular",
+    "image": "",
+    "price": 2320,
+    "popular": true,
+    "spicy": false
+   },
+   {
+    "id": "kuchu-puchu",
+    "name": "Kuchu Puchu",
+    "desc": "1 Chicken Chowmein + 6 Pcs Nuggets + 1 NR Drink",
+    "tag": "",
+    "image": "",
+    "price": 1300,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "cutie",
+    "name": "Cutie",
+    "desc": "1 Small Pizza + 1 Zinger Burger (Tikka Roll Paratha) + 6 Wings + 1.5L Drink",
+    "tag": "",
+    "image": "",
+    "price": 2200,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "food-affair",
+    "name": "Food Affair",
+    "desc": "1 XL Pizza (Regular Flavour) + 1.5L Drink",
+    "tag": "",
+    "image": "",
+    "price": 2300,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "dosti",
+    "name": "Dosti",
+    "desc": "2 Zinger Burgers + Masala Fries Medium + 1 Liter Drink",
+    "tag": "",
+    "image": "",
+    "price": 1450,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "paisa-vasool",
+    "name": "Paisa Vasool",
+    "desc": "1 Special Medium Pizza + 1 Special Classic + 1 Thunder Burger + 1.5L Drink",
+    "tag": "Best Value",
+    "image": "",
+    "price": 2550,
+    "popular": true,
+    "spicy": false
+   },
+   {
+    "id": "wrap-star",
+    "name": "Wrap Star",
+    "desc": "2 Wraps (Your Choice) + 2 Mint Margarita",
+    "tag": "",
+    "image": "",
+    "price": 1700,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "wifey-deal",
+    "name": "Wifey Deal",
+    "desc": "1 Special Wrap + 1 Plain Fries + 1 Mint Margarita",
+    "tag": "",
+    "image": "",
+    "price": 1100,
+    "popular": false,
+    "spicy": false
+   },
+   {
+    "id": "mini-munchies",
+    "name": "Mini Munchies",
+    "desc": "5 Pcs Broast + Plain Fries Medium + 1 Coke Drink",
+    "tag": "",
+    "image": "",
+    "price": 1950,
+    "popular": false,
+    "spicy": false
+   }
+  ]
+ }
+]

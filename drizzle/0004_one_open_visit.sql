@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "dining_sessions_one_open_idx" ON "dining_sessions" USING btree ("table_id") WHERE status = 'open';
