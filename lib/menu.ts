@@ -12,7 +12,8 @@ export async function getMenu(): Promise<MenuCategory[]> {
 
   const [categories, items, variants, groups, mods] = await Promise.all([
     db.select().from(schema.menuCategories).where(eq(schema.menuCategories.isActive, true)).orderBy(asc(schema.menuCategories.sortOrder)),
-    db.select().from(schema.menuItems).orderBy(asc(schema.menuItems.sortOrder)),
+    // Hidden dishes are off the menu (kept only for order history).
+    db.select().from(schema.menuItems).where(eq(schema.menuItems.isHidden, false)).orderBy(asc(schema.menuItems.sortOrder)),
     db.select().from(schema.itemVariants).orderBy(asc(schema.itemVariants.sortOrder)),
     db.select().from(schema.modifierGroups).orderBy(asc(schema.modifierGroups.sortOrder)),
     db.select().from(schema.modifiers).orderBy(asc(schema.modifiers.sortOrder)),

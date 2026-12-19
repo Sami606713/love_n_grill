@@ -106,6 +106,8 @@ export const menuItems = pgTable(
     isSpicy: boolean("is_spicy").notNull().default(false),
     /** false = sold out ("86"). */
     isAvailable: boolean("is_available").notNull().default(true),
+    /** Removed from the menu by an admin. Kept (not deleted) so past orders stay intact. */
+    isHidden: boolean("is_hidden").notNull().default(false),
     sortOrder: integer("sort_order").notNull().default(0),
   },
   (t) => [index("menu_items_category_idx").on(t.categoryId)],

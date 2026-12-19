@@ -1,0 +1,1 @@
+ALTER TABLE "menu_items" ADD COLUMN "is_hidden" boolean DEFAULT false NOT NULL;

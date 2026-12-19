@@ -16,7 +16,8 @@ export type Permission =
   | "wifi.manage" // guest Wi-Fi settings
   | "staff.manage" // add / edit chefs, waiters, managers
   | "staff.manage_admins" // add / edit admins
-  | "reports.view"; // dashboard, sales and revenue reports
+  | "reports.view" // dashboard, sales and revenue reports
+  | "menu.manage"; // add, edit and hide dishes, prices and photos
 
 const ALL: Permission[] = [
   "kitchen.view",
@@ -31,6 +32,7 @@ const ALL: Permission[] = [
   "staff.manage",
   "staff.manage_admins",
   "reports.view",
+  "menu.manage",
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {

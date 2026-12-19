@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // Dish photos uploaded from the menu editor live on Vercel Blob.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
   // Old staff addresses → the single sign-in page.
   async redirects() {
     return [

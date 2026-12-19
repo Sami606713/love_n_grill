@@ -21,6 +21,7 @@ const PERMISSION_LABEL: Record<string, string> = {
   "staff.manage": "Manage staff",
   "staff.manage_admins": "Manage admins",
   "reports.view": "See the dashboard and sales reports",
+  "menu.manage": "Edit the menu: dishes, prices and photos",
 };
 
 export default function AccountPage() {

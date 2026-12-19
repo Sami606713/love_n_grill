@@ -50,6 +50,13 @@
       "when": 1797619082715,
       "tag": "0006_staff_email_step2",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797627570606,
+      "tag": "0007_menu_item_hidden",
+      "breakpoints": true
     }
   ]
 }

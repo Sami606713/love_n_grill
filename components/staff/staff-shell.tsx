@@ -3,7 +3,7 @@ import { ROLE_INFO, can, type Permission } from "@/lib/permissions";
 import { Sidebar, type NavGroup } from "@/components/staff/sidebar";
 import type { NavIcon } from "@/components/staff/nav-icons";
 
-export type Section = "dashboard" | "reports" | "kitchen" | "tables" | "print" | "staff" | "account";
+export type Section = "dashboard" | "reports" | "kitchen" | "menu" | "tables" | "print" | "staff" | "account";
 
 type Item = { key: Section | string; href: string; label: string; icon: NavIcon; needs?: Permission; soon?: boolean; external?: boolean };
 
@@ -23,6 +23,7 @@ const NAV: { title: string; items: Item[] }[] = [
   {
     title: "Management",
     items: [
+      { key: "menu", href: "/admin/menu", label: "Menu editor", icon: "menu", needs: "menu.manage" },
       { key: "tables", href: "/admin/tables", label: "Tables & QR", icon: "tables", needs: "tables.manage" },
       { key: "print", href: "/admin/tables/print", label: "Print stands", icon: "print", needs: "tables.manage", external: true },
       { key: "staff", href: "/admin/staff", label: "Staff & roles", icon: "staff", needs: "staff.manage" },
@@ -32,7 +33,6 @@ const NAV: { title: string; items: Item[] }[] = [
     title: "Coming next",
     items: [
       { key: "orders", href: "#", label: "Order history", icon: "orders", needs: "tables.manage", soon: true },
-      { key: "menu", href: "#", label: "Menu editor", icon: "menu", needs: "tables.manage", soon: true },
     ],
   },
 ];
