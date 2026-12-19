@@ -13,7 +13,7 @@ const PRESETS = [
 ];
 
 /** One row of date controls above the charts: presets + a custom range. */
-export function RangePicker({ current, from, to }: { current: string; from: string; to: string }) {
+export function RangePicker({ current, from, to, basePath = "/admin/reports" }: { current: string; from: string; to: string; basePath?: string }) {
   const router = useRouter();
   const [custom, setCustom] = useState(current === "custom");
   const [f, setF] = useState(from);
@@ -27,7 +27,7 @@ export function RangePicker({ current, from, to }: { current: string; from: stri
             key={p.key}
             onClick={() => {
               setCustom(false);
-              router.push(`/admin/reports?range=${p.key}`);
+              router.push(`${basePath}?range=${p.key}`);
             }}
             className={cn("h-8 rounded-md px-3 text-sm", current === p.key && !custom ? "bg-fg text-bg font-semibold" : "text-muted hover:text-fg")}
           >
@@ -43,7 +43,7 @@ export function RangePicker({ current, from, to }: { current: string; from: stri
           className="flex flex-wrap items-center gap-2"
           onSubmit={(e) => {
             e.preventDefault();
-            if (f && t) router.push(`/admin/reports?range=custom&from=${f}&to=${t}`);
+            if (f && t) router.push(`${basePath}?range=custom&from=${f}&to=${t}`);
           }}
         >
           <input type="date" value={f} max={t || undefined} onChange={(e) => setF(e.target.value)} className="h-9 rounded-btn border border-line bg-surface px-2 text-sm text-fg [color-scheme:dark]" aria-label="From" />
