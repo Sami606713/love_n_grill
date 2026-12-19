@@ -68,7 +68,7 @@ async function Content() {
       user={user}
       active="tables"
       title="Tables & QR"
-      subtitle="One QR per table for ordering and Wi-Fi, plus a 4-digit table code"
+      subtitle="One QR per table: guests order, watch the timer and get Wi-Fi"
       actions={
         <Link href="/admin/tables/print" target="_blank" className="flex h-10 items-center gap-2 rounded-btn bg-accent px-4 text-sm font-semibold text-on-accent hover:brightness-110">
           Print all stands

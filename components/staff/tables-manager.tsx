@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { closeVisit, createTable, newTableQr, saveWifi, setTableActive, updateTable } from "@/app/actions/admin";
+import { closeVisit, createTable, deleteTable, newTableQr, saveWifi, setTableActive, updateTable } from "@/app/actions/admin";
 import { formatPKR } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +27,7 @@ export function TablesManager({ tables, wifi, base }: { tables: Row[]; wifi: { s
   const [editing, setEditing] = useState<number | null>(null);
   // Two-step confirm for "New QR" (it invalidates the printed stand).
   const [confirmQr, setConfirmQr] = useState<number | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<number | null>(null);
   const nextNumber = (tables.at(-1)?.number ?? 0) + 1;
 
   const run = (fn: () => Promise<{ error?: string } | void>) =>
@@ -183,6 +184,22 @@ export function TablesManager({ tables, wifi, base }: { tables: Row[]; wifi: { s
                     <button disabled={pending} className={btn} onClick={() => run(() => setTableActive(t.id, !t.isActive))}>
                       {t.isActive ? "Disable" : "Enable"}
                     </button>
+                    {confirmDelete === t.id ? (
+                      <button
+                        disabled={pending}
+                        className={cn(btn, "border-danger bg-danger text-white")}
+                        onClick={() => {
+                          setConfirmDelete(null);
+                          run(() => deleteTable(t.id));
+                        }}
+                      >
+                        Delete table {t.number}?
+                      </button>
+                    ) : (
+                      <button disabled={pending} className={cn(btn, "text-danger hover:border-danger/60")} onClick={() => setConfirmDelete(t.id)}>
+                        Delete
+                      </button>
+                    )}
                   </div>
                 </li>
               ),
