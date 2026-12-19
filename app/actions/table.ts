@@ -4,6 +4,7 @@ import { and, asc, desc, eq, gte, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { getMenu, getSettings, getWifi } from "@/lib/menu";
+import { endVisit } from "@/lib/billing";
 import { buildOrderLines, estimateEta, toOrderItemRows } from "@/lib/order-builder";
 import { unitPrice } from "@/lib/pricing";
 import { publish } from "@/lib/realtime";
@@ -19,8 +20,6 @@ import {
   writeGuestCookie,
 } from "@/lib/tables";
 
-const MAX_CODE_TRIES = 5;
-const LOCK_MINUTES = 10;
 
 type Ctx = NonNullable<Awaited<ReturnType<typeof loadCtx>>>;
 
@@ -46,7 +45,12 @@ async function buildState(ctx: Ctx): Promise<TableState> {
 
   const [guests, cartRows, orderRows, requests, menu, wifi, [lastPayment]] = await Promise.all([
     db.select().from(schema.sessionGuests).where(eq(schema.sessionGuests.sessionId, sessionId)).orderBy(asc(schema.sessionGuests.createdAt)),
-    db.select().from(schema.sessionCartItems).where(eq(schema.sessionCartItems.sessionId, sessionId)).orderBy(asc(schema.sessionCartItems.id)),
+    // Each phone has its own cart.
+    db
+      .select()
+      .from(schema.sessionCartItems)
+      .where(and(eq(schema.sessionCartItems.sessionId, sessionId), eq(schema.sessionCartItems.guestId, ctx.guest.id)))
+      .orderBy(asc(schema.sessionCartItems.id)),
     db.select().from(schema.orders).where(eq(schema.orders.sessionId, sessionId)).orderBy(desc(schema.orders.createdAt)),
     db
       .select({ kind: schema.serviceRequests.kind })
@@ -132,6 +136,24 @@ async function buildState(ctx: Ctx): Promise<TableState> {
   };
 }
 
+/** A visit with no new order for this long ends by itself (in case staff forget "Table free"). */
+const STALE_AFTER_MS = 3 * 60 * 60 * 1000;
+
+async function endIfStale(tableId: number) {
+  const open = await findOpenSession(tableId);
+  if (!open) return;
+  const [last] = await db
+    .select({ at: schema.orders.createdAt })
+    .from(schema.orders)
+    .where(eq(schema.orders.sessionId, open.id))
+    .orderBy(desc(schema.orders.createdAt))
+    .limit(1);
+  const lastActivity = Math.max(open.openedAt.getTime(), last?.at.getTime() ?? 0);
+  if (Date.now() - lastActivity < STALE_AFTER_MS) return;
+  await db.transaction((tx) => endVisit(tx, open.id));
+  await publish(["kitchen", tableTopic(tableId)]);
+}
+
 /** If this phone's visit at this table was just paid, the thank-you details. */
 async function recentlyPaid(tableId: number): Promise<TablePaid | null> {
   const gid = await readGuestId();
@@ -158,6 +180,7 @@ export async function getTableState(code: string): Promise<TableState | null> {
 export async function enterTable(code: string): Promise<TableState | null> {
   const table = await findTable(code);
   if (!table) return null;
+  await endIfStale(table.id);
   const session = await getOrOpenSession(table.id);
   let guest = await currentGuest(session.id);
 
@@ -171,14 +194,6 @@ export async function enterTable(code: string): Promise<TableState | null> {
     await publish([tableTopic(table.id)]);
   }
   return buildState({ table, session, guest });
-}
-
-export async function setMyName(code: string, name: string) {
-  const ctx = await requireGuest(code);
-  const clean = name.trim().slice(0, 24);
-  if (clean.length < 1) return;
-  await db.update(schema.sessionGuests).set({ name: clean }).where(eq(schema.sessionGuests.id, ctx.guest.id));
-  await publish([tableTopic(ctx.table.id)]);
 }
 
 /* ───────────── Shared cart ───────────── */
@@ -226,34 +241,6 @@ export async function setTableCartQuantity(code: string, lineId: number, quantit
   await publish([tableTopic(ctx.table.id)]);
 }
 
-/* ───────────── Table code ───────────── */
-
-export async function verifyTableCode(code: string, pin: string): Promise<{ ok: boolean; error?: string }> {
-  const ctx = await requireGuest(code);
-  const g = ctx.guest;
-  if (g.verifiedAt) return { ok: true };
-  if (g.lockedUntil && g.lockedUntil > new Date()) {
-    return { ok: false, error: "Too many wrong codes. A waiter is on the way to help." };
-  }
-  if (ctx.table.pin && pin.trim() === ctx.table.pin) {
-    await db.update(schema.sessionGuests).set({ verifiedAt: new Date(), failedAttempts: 0 }).where(eq(schema.sessionGuests.id, g.id));
-    return { ok: true };
-  }
-
-  const tries = g.failedAttempts + 1;
-  if (tries >= MAX_CODE_TRIES) {
-    await db
-      .update(schema.sessionGuests)
-      .set({ failedAttempts: 0, lockedUntil: new Date(Date.now() + LOCK_MINUTES * 60_000) })
-      .where(eq(schema.sessionGuests.id, g.id));
-    await db.insert(schema.serviceRequests).values({ tableId: ctx.table.id, sessionId: ctx.session.id, guestId: g.id, kind: "security" });
-    await publish(["kitchen", tableTopic(ctx.table.id)]);
-    return { ok: false, error: "Too many wrong codes. Ordering is paused for 10 minutes and a waiter has been told." };
-  }
-  await db.update(schema.sessionGuests).set({ failedAttempts: tries }).where(eq(schema.sessionGuests.id, g.id));
-  return { ok: false, error: `That code doesn't match. ${MAX_CODE_TRIES - tries} tries left.` };
-}
-
 /* ───────────── Sending to the kitchen ───────────── */
 
 export async function sendTableOrder(code: string, idempotencyKey: string): Promise<{ ok: boolean; error?: string; needsCode?: boolean }> {
@@ -263,7 +250,6 @@ export async function sendTableOrder(code: string, idempotencyKey: string): Prom
   const [dup] = await db.select({ id: schema.orders.id }).from(schema.orders).where(eq(schema.orders.idempotencyKey, idempotencyKey));
   if (dup) return { ok: true };
 
-  if (!ctx.guest.verifiedAt) return { ok: false, needsCode: true };
   const [paying] = await db
     .select({ id: schema.payments.id })
     .from(schema.payments)
@@ -272,8 +258,11 @@ export async function sendTableOrder(code: string, idempotencyKey: string): Prom
   // Online pause and opening hours don't apply: the guest is already sitting in the restaurant.
   const settings = await getSettings();
 
-  const cartRows = await db.select().from(schema.sessionCartItems).where(eq(schema.sessionCartItems.sessionId, ctx.session.id));
-  if (!cartRows.length) return { ok: false, error: "The table cart is empty." };
+  const cartRows = await db
+    .select()
+    .from(schema.sessionCartItems)
+    .where(and(eq(schema.sessionCartItems.sessionId, ctx.session.id), eq(schema.sessionCartItems.guestId, ctx.guest.id)));
+  if (!cartRows.length) return { ok: false, error: "Your cart is empty." };
 
   const built = await buildOrderLines(cartRows.map((r) => ({ itemId: r.itemId, variantId: r.variantId, modifierIds: r.modifierIds, quantity: r.quantity, note: r.note })));
   if (!built.ok) return { ok: false, error: built.error };
@@ -313,20 +302,7 @@ export async function sendTableOrder(code: string, idempotencyKey: string): Prom
   return { ok: true };
 }
 
-/* ───────────── Service requests ───────────── */
-
-export async function requestService(code: string, kind: ServiceKind) {
-  const ctx = await requireGuest(code);
-  if (!["waiter", "water", "tissues", "bill"].includes(kind)) return;
-  const [open] = await db
-    .select({ id: schema.serviceRequests.id })
-    .from(schema.serviceRequests)
-    .where(and(eq(schema.serviceRequests.sessionId, ctx.session.id), eq(schema.serviceRequests.kind, kind), eq(schema.serviceRequests.status, "open")));
-  if (!open) {
-    await db.insert(schema.serviceRequests).values({ tableId: ctx.table.id, sessionId: ctx.session.id, guestId: ctx.guest.id, kind });
-  }
-  await publish(["kitchen", tableTopic(ctx.table.id)]);
-}
+/* ───────────── Menu ───────────── */
 
 /** Unavailable item ids, so table menus can grey out sold-out dishes live. */
 export async function getSoldOut(): Promise<number[]> {

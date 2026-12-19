@@ -42,13 +42,6 @@ export async function updateTable(id: number, input: z.input<typeof tableSchema>
   return {};
 }
 
-/** New 4-digit code on the stand. Phones already verified this visit keep working. */
-export async function newTableCode(id: number) {
-  await assertPermission("tables.manage");
-  await db.update(schema.diningTables).set({ pin: newTablePin() }).where(eq(schema.diningTables.id, id));
-  refresh();
-}
-
 /** New QR link. The old printed QR stops working, so the stand must be reprinted. */
 export async function newTableQr(id: number) {
   await assertPermission("tables.manage");

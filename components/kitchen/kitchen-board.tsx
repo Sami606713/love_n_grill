@@ -149,6 +149,16 @@ export function KitchenBoard({ initial }: { initial: Board }) {
         </div>
       )}
 
+      {/* Tables in use: free one when the group leaves */}
+      {can("tables.close") && board.openTables.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5 md:px-6">
+          <span className="mr-1 text-xs font-bold uppercase tracking-widest text-muted">Tables in use</span>
+          {board.openTables.map((t) => (
+            <OpenTableChip key={t.tableId} t={t} now={now} />
+          ))}
+        </div>
+      )}
+
       {/* Columns */}
       <div className="grid flex-1 gap-4 p-4 md:grid-cols-3 md:p-6">
         {columns.map((c) => (
@@ -351,6 +361,28 @@ function PaymentChip({ p, now }: { p: Board["payments"][number]; now: number }) 
         Received
       </button>
     </div>
+  );
+}
+
+function OpenTableChip({ t, now }: { t: Board["openTables"][number]; now: number }) {
+  const [pending, start] = useTransition();
+  const [sure, setSure] = useState(false);
+  const mins = Math.max(0, Math.floor((now - new Date(t.since).getTime()) / 60_000));
+  const age = mins < 60 ? `${mins}m` : `${Math.floor(mins / 60)}h ${mins % 60}m`;
+  return (
+    <span className="flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-3 pr-1 text-sm">
+      <b>T{t.table}</b>
+      <span className="text-muted">{age}</span>
+      {sure ? (
+        <button disabled={pending} onClick={() => start(() => closeVisit(t.tableId))} className="h-8 rounded-full bg-fg px-3 text-xs font-bold text-bg">
+          Sure? Free it
+        </button>
+      ) : (
+        <button onClick={() => setSure(true)} className="h-8 rounded-full border border-line px-3 text-xs font-semibold hover:border-fg/40">
+          Table free
+        </button>
+      )}
+    </span>
   );
 }
 

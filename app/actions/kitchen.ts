@@ -32,6 +32,8 @@ export type KitchenBoard = {
   requests: { id: number; tableId: number; table: number; kind: string; createdAt: string }[];
   /** Tables waiting to pay a waiter (cash / card). */
   payments: { id: string; table: number; method: PaymentMethod; amount: number; createdAt: string }[];
+  /** Tables with an open visit, so a waiter can free them when the group leaves. */
+  openTables: { tableId: number; table: number; since: string }[];
   soldOut: { id: number; name: string }[];
   menu: { id: number; name: string }[];
   stations: { slug: string; name: string }[];
@@ -40,7 +42,7 @@ export type KitchenBoard = {
 export async function getKitchenBoard(): Promise<KitchenBoard> {
   const me = await assertPermission("kitchen.view");
 
-  const [orders, requests, stations, menu, payments] = await Promise.all([
+  const [orders, requests, stations, menu, payments, openTables] = await Promise.all([
     db
       .select({
         id: schema.orders.id,
@@ -79,6 +81,14 @@ export async function getKitchenBoard(): Promise<KitchenBoard> {
           .where(and(eq(schema.payments.status, "pending"), eq(schema.payments.provider, "counter")))
           .orderBy(asc(schema.payments.createdAt))
       : [],
+    can(me.role, "tables.close")
+      ? db
+          .select({ tableId: schema.diningSessions.tableId, table: schema.diningTables.number, since: schema.diningSessions.openedAt })
+          .from(schema.diningSessions)
+          .innerJoin(schema.diningTables, eq(schema.diningTables.id, schema.diningSessions.tableId))
+          .where(eq(schema.diningSessions.status, "open"))
+          .orderBy(asc(schema.diningTables.number))
+      : [],
   ]);
 
   const items = orders.length
@@ -116,6 +126,7 @@ export async function getKitchenBoard(): Promise<KitchenBoard> {
     })),
     requests: requests.map((r) => ({ id: r.id, tableId: r.tableId, table: r.table, kind: r.kind, createdAt: r.createdAt.toISOString() })),
     payments: payments.map((p) => ({ ...p, createdAt: p.createdAt.toISOString() })),
+    openTables: openTables.map((t) => ({ ...t, since: t.since.toISOString() })),
     soldOut: all.filter((i) => !i.isAvailable).map((i) => ({ id: i.id, name: i.name })),
     menu: all.map((i) => ({ id: i.id, name: i.name })),
     stations: stations.map((s) => ({ slug: s.slug, name: s.name })),

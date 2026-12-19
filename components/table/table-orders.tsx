@@ -45,7 +45,7 @@ export function TableOrders({ state, go }: { state: Joined; go: (v: View) => voi
       {active.length > 0 ? (
         <CountdownHero order={active[active.length - 1]} more={active.length - 1} now={now} />
       ) : eaten ? (
-        <EnjoyCard go={go} paying={!!state.payment} />
+        <EnjoyCard go={go} />
       ) : null}
 
       <h2 className="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-muted">Your orders</h2>
@@ -111,20 +111,16 @@ function CountdownHero({ order, more, now }: { order: TableOrder; more: number; 
 
 /* ───────────── After the food is served ───────────── */
 
-function EnjoyCard({ go, paying }: { go: (v: View) => void; paying: boolean }) {
+function EnjoyCard({ go }: { go: (v: View) => void }) {
   return (
     <section className="rounded-card border border-line bg-surface p-6 text-center">
       <p className="text-5xl" aria-hidden>😋</p>
       <h1 className="mt-3 text-4xl">Enjoy your meal!</h1>
       <p className="mt-1 text-muted">Want anything else? Just order, it comes straight to your table.</p>
-      <div className="mt-6 grid gap-3">
-        <button onClick={() => go("menu")} className="h-14 rounded-btn border border-line font-bold uppercase tracking-wider">
-          + Order more
-        </button>
-        <button onClick={() => go("bill")} className="h-14 rounded-btn bg-accent font-bold uppercase tracking-wider text-on-accent">
-          {paying ? "🧾 Payment in progress" : "🧾 I'm done · Get the bill"}
-        </button>
-      </div>
+      <button onClick={() => go("menu")} className="mt-6 h-14 w-full rounded-btn bg-accent font-bold uppercase tracking-wider text-on-accent">
+        + Order more
+      </button>
+      <p className="mt-4 text-sm text-muted">When you&apos;re done, please pay at the counter. 🙏</p>
     </section>
   );
 }

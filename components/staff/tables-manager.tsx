@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { closeVisit, createTable, newTableCode, newTableQr, saveWifi, setTableActive, updateTable } from "@/app/actions/admin";
+import { closeVisit, createTable, newTableQr, saveWifi, setTableActive, updateTable } from "@/app/actions/admin";
 import { formatPKR } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
@@ -71,7 +71,7 @@ export function TablesManager({ tables, wifi, base }: { tables: Row[]; wifi: { s
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-5">
           <div>
             <h2 className="text-lg">Tables</h2>
-            <p className="text-sm text-muted">Codes are printed on each stand. Make a new code any time; reprint after a new QR.</p>
+            <p className="text-sm text-muted">Each table has its own QR. Guests scan, order and get Wi-Fi. Make a new QR if a stand is lost or copied, then reprint it.</p>
           </div>
           <form
             className="flex flex-wrap items-end gap-2"
@@ -144,10 +144,6 @@ export function TablesManager({ tables, wifi, base }: { tables: Row[]; wifi: { s
                       <p className="text-xs text-muted">{t.seats} seats</p>
                     </div>
                   </div>
-                  <div className="w-28">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Code</p>
-                    <p className="font-mono text-lg tracking-[0.25em]">{t.pin}</p>
-                  </div>
                   <div className="min-w-40 flex-1">
                     {!t.isActive ? (
                       <span className="rounded-full bg-fg/5 px-2.5 py-1 text-xs text-muted">Disabled</span>
@@ -164,12 +160,11 @@ export function TablesManager({ tables, wifi, base }: { tables: Row[]; wifi: { s
                   <div className="flex flex-wrap gap-1.5">
                     {t.visit && (
                       <button disabled={pending} className={cn(btn, "border-ok/40 text-ok hover:border-ok")} onClick={() => run(() => closeVisit(t.id))}>
-                        Close visit
+                        Table free
                       </button>
                     )}
                     <Link href={`/admin/tables/print?ids=${t.id}`} target="_blank" className={btn}>Print</Link>
                     <a href={t.url} target="_blank" rel="noreferrer" className={btn}>Preview</a>
-                    <button disabled={pending} className={btn} onClick={() => run(() => newTableCode(t.id))} title="New 4-digit code. Reprint the stand.">New code</button>
                     {confirmQr === t.id ? (
                       <button
                         disabled={pending}

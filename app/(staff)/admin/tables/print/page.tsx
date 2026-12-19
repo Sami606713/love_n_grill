@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { asc, eq, inArray } from "drizzle-orm";
-import QRCode from "qrcode";
 import { Suspense } from "react";
 import { PrintButton } from "@/components/staff/print-button";
 import { requirePermission } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
+import { brandedQrSvg } from "@/lib/qr-art";
 import { siteUrl, tableUrl } from "@/lib/tables";
 
 export const metadata: Metadata = { title: "Print table stands · Staff", robots: { index: false } };
@@ -31,18 +31,7 @@ async function Stands({ searchParams }: { searchParams: PageProps<"/admin/tables
     siteUrl(),
   ]);
 
-  const stands = await Promise.all(
-    tables.map(async (t) => ({
-      ...t,
-      url: tableUrl(base, t.qrCode),
-      svg: await QRCode.toString(tableUrl(base, t.qrCode), {
-        type: "svg",
-        margin: 0,
-        errorCorrectionLevel: "M",
-        color: { dark: "#0b0908", light: "#00000000" },
-      }),
-    })),
-  );
+  const stands = tables.map((t) => ({ ...t, url: tableUrl(base, t.qrCode), svg: brandedQrSvg(tableUrl(base, t.qrCode)) }));
 
   return (
     <div className="min-h-svh bg-[#e9e2d8] px-6 py-8 text-[#0b0908] print:bg-white print:p-0">
@@ -71,13 +60,13 @@ async function Stands({ searchParams }: { searchParams: PageProps<"/admin/tables
               </p>
             </div>
 
-            <div className="rounded-[4mm] bg-[#f7efe5] p-[4mm]">
-              <div className="size-[46mm] [&>svg]:size-full" dangerouslySetInnerHTML={{ __html: t.svg }} />
+            <div className="rounded-[5mm] bg-white p-[1mm] shadow-[0_0_0_1.5mm_#ff4d1a]">
+              <div className="size-[56mm] [&>svg]:size-full" dangerouslySetInnerHTML={{ __html: t.svg }} />
             </div>
 
             <div>
-              <p className="font-grill text-[7mm] uppercase leading-tight">Scan to order &amp; get Wi-Fi</p>
-              <p className="mt-[1mm] text-[3mm] text-[#a8978a]">No app needed · track your food live</p>
+              <p className="font-grill text-[7mm] uppercase leading-tight">Scan · Order · Relax</p>
+              <p className="mt-[1mm] text-[3mm] text-[#a8978a]">🍕 Order from your phone · ⏱ live timer · 📶 free Wi-Fi</p>
             </div>
 
             <div className="flex w-full items-end justify-between border-t border-[#f7efe5]/20 pt-[3mm]">
@@ -86,8 +75,8 @@ async function Stands({ searchParams }: { searchParams: PageProps<"/admin/tables
                 <p className="font-grill text-[12mm] leading-none text-[#ff4d1a]">{String(t.number).padStart(2, "0")}</p>
               </div>
               <div className="text-right">
-                <p className="text-[2.6mm] font-bold uppercase tracking-[0.25em] text-[#a8978a]">Table code</p>
-                <p className="font-mono text-[8mm] font-bold leading-none tracking-[0.25em]">{t.pin}</p>
+                <p className="text-[2.6mm] font-bold uppercase tracking-[0.25em] text-[#a8978a]">No app needed</p>
+                <p className="text-[3.2mm] font-semibold">Point your camera here ↑</p>
               </div>
             </div>
           </section>
