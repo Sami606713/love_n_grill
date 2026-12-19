@@ -21,7 +21,7 @@ export type View = "menu" | "cart" | "table" | "wifi";
 export type Joined = Extract<TableState, { joined: true }>;
 
 export function TableApp({ code, tableNumber, menu }: { code: string; tableNumber: number; menu: MenuCategory[] }) {
-  const [state, setState] = useState<TableState | null | "missing">(null);
+  const [state, setState] = useState<TableState | null | "missing" | "error">(null);
   const [view, setView] = useState<View>("menu");
   const [brand, setBrand] = useState<BrandId>("grill");
   const [soldOut, setSoldOut] = useState<number[] | null>(null);
@@ -35,16 +35,23 @@ export function TableApp({ code, tableNumber, menu }: { code: string; tableNumbe
   }, []);
 
   const join = useCallback(async () => {
-    const s = await enterTable(code);
-    setState(s ?? "missing");
+    setState(null);
+    try {
+      setState((await enterTable(code)) ?? "missing");
+    } catch {
+      setState("error");
+    }
   }, [code]);
 
   const refresh = useCallback(
     async (topic: string) => {
       if (topic === "menu" || topic === "*") setSoldOut(await getSoldOut());
       if (topic !== "menu") {
-        const s = await getTableState(code);
-        setState(s ?? "missing");
+        try {
+          setState((await getTableState(code)) ?? "missing");
+        } catch {
+          // Keep showing what we have; the next live update tries again.
+        }
       }
     },
     [code],
@@ -53,7 +60,9 @@ export function TableApp({ code, tableNumber, menu }: { code: string; tableNumbe
   // Join the table when the QR page opens.
   useEffect(() => {
     let alive = true;
-    enterTable(code).then((s) => alive && setState(s ?? "missing"));
+    enterTable(code)
+      .then((s) => alive && setState(s ?? "missing"))
+      .catch(() => alive && setState("error"));
     return () => {
       alive = false;
     };
@@ -73,7 +82,7 @@ export function TableApp({ code, tableNumber, menu }: { code: string; tableNumbe
 
   // Buzz the phone when food becomes ready.
   useEffect(() => {
-    if (!state || state === "missing" || !state.joined) return;
+    if (!state || state === "missing" || state === "error" || !state.joined) return;
     const ready = new Set(state.orders.flatMap((o) => o.items.filter((i) => i.status === "ready").map((i) => `${o.id}:${i.id}`)));
     if (readyIds.current) {
       const fresh = [...ready].filter((id) => !readyIds.current!.has(id));
@@ -90,6 +99,19 @@ export function TableApp({ code, tableNumber, menu }: { code: string; tableNumbe
     : menu;
 
   if (state === null) return <Shell brand="grill"><Centered>Opening table {tableNumber}…</Centered></Shell>;
+  if (state === "error") {
+    return (
+      <Shell brand="grill">
+        <Centered>
+          <p className="font-display text-4xl uppercase text-fg">Couldn&apos;t open the table</p>
+          <p className="mt-3">Please check your internet and try again, or ask a waiter.</p>
+          <button onClick={join} className="mt-8 h-14 rounded-btn bg-accent px-8 font-bold uppercase tracking-widest text-on-accent">
+            Try again
+          </button>
+        </Centered>
+      </Shell>
+    );
+  }
   if (state === "missing") return <Shell brand="grill"><Centered>This table QR isn&apos;t active. Please ask a waiter.</Centered></Shell>;
   if (!state.joined && state.paid) {
     return (
