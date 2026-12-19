@@ -2,21 +2,27 @@
 
 import { useEffect, useState } from "react";
 import type { Joined, View } from "@/components/table/table-app";
-import { formatPKR } from "@/lib/pricing";
 import type { ItemStatus, TableOrder } from "@/lib/table-types";
 import { cn } from "@/lib/utils";
 
 const ITEM_LABEL: Record<ItemStatus, string> = { queued: "In the queue", cooking: "Cooking", ready: "Ready", served: "Served" };
 const ITEM_ICON: Record<ItemStatus, string> = { queued: "⏳", cooking: "🔥", ready: "✅", served: "🍽" };
 
-export function TableOrders({ state, go, onHelp }: { state: Joined; go: (v: View) => void; onHelp: () => void }) {
+const isStopped = (o: TableOrder) => o.status === "rejected" || o.status === "cancelled";
+const isDone = (o: TableOrder) => o.status === "served" || o.status === "completed";
+
+/** Ticks every second for the countdown. */
+function useClock() {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 20_000);
+    const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
+  return now;
+}
 
-  const billTotal = state.orders.filter((o) => o.status !== "rejected" && o.status !== "cancelled").reduce((n, o) => n + o.total, 0);
+export function TableOrders({ state, go }: { state: Joined; go: (v: View) => void }) {
+  const now = useClock();
 
   if (state.orders.length === 0) {
     return (
@@ -31,69 +37,107 @@ export function TableOrders({ state, go, onHelp }: { state: Joined; go: (v: View
     );
   }
 
+  const active = state.orders.filter((o) => !isStopped(o) && !isDone(o));
+  const eaten = state.orders.some(isDone);
+
   return (
     <div className="px-4 pt-6">
-      <h1 className="text-5xl">My table</h1>
-      <div className="mt-6 space-y-4">
+      {active.length > 0 ? (
+        <CountdownHero order={active[active.length - 1]} more={active.length - 1} now={now} />
+      ) : eaten ? (
+        <EnjoyCard go={go} paying={!!state.payment} />
+      ) : null}
+
+      <h2 className="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-muted">Your orders</h2>
+      <div className="mt-3 space-y-3">
         {state.orders.map((o) => (
-          <OrderCard key={o.id} order={o} now={now} />
+          <OrderCard key={o.id} order={o} />
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-between rounded-card border border-line bg-surface p-4">
-        <span className="text-muted">Table total so far</span>
-        <span className="font-display text-3xl">{formatPKR(billTotal)}</span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <button onClick={() => go("menu")} className="h-14 rounded-btn bg-accent font-bold uppercase tracking-wider text-on-accent">
+      {active.length > 0 && (
+        <button onClick={() => go("menu")} className="mt-6 h-14 w-full rounded-btn border border-line font-bold uppercase tracking-wider">
           + Order more
         </button>
-        <button onClick={onHelp} className="h-14 rounded-btn border border-line font-bold uppercase tracking-wider">
-          🔔 Help / Bill
-        </button>
-      </div>
+      )}
     </div>
   );
 }
 
-function OrderCard({ order, now }: { order: TableOrder; now: number }) {
-  const stopped = order.status === "rejected" || order.status === "cancelled";
-  const done = order.status === "served" || order.status === "completed";
-  const total = order.items.reduce((n, i) => n + i.quantity, 0);
-  const progress = order.items.reduce((n, i) => n + i.quantity * (i.status === "queued" ? (order.status === "placed" ? 0.05 : 0.15) : i.status === "cooking" ? 0.55 : 1), 0) / Math.max(total, 1);
-  const readyAt = new Date(order.createdAt).getTime() + (order.etaMinutes ?? 15) * 60_000;
-  const minsLeft = Math.max(0, Math.round((readyAt - now) / 60_000));
+/* ───────────── Live countdown (like a delivery app) ───────────── */
 
-  const headline = stopped
-    ? "Not accepted, please ask a waiter"
-    : done
-      ? "Served. Enjoy!"
-      : order.status === "placed"
-        ? "Waiting for the kitchen"
-        : order.status === "ready"
-          ? "Ready, coming to you!"
-          : minsLeft > 0
-            ? `At your table in ~${minsLeft} min`
-            : "Any minute now";
+function CountdownHero({ order, more, now }: { order: TableOrder; more: number; now: number }) {
+  const arriveAt = new Date(order.createdAt).getTime() + (order.etaMinutes ?? 15) * 60_000;
+  const left = Math.max(0, Math.floor((arriveAt - now) / 1000));
+  const mm = String(Math.floor(left / 60)).padStart(2, "0");
+  const ss = String(left % 60).padStart(2, "0");
+  const step = order.status === "placed" ? 0 : order.status === "ready" ? 2 : 1;
+  const ready = order.status === "ready";
+  const late = left === 0 && !ready;
+
+  const title = ready ? "Ready! Coming to your table" : order.status === "placed" ? "Sent to the kitchen" : "Your food is being prepared";
+  const clock = new Date(arriveAt).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit" });
 
   return (
-    <article className={cn("rounded-card border bg-surface p-4", order.status === "ready" ? "border-ok" : stopped ? "border-danger" : "border-line")}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-muted">{order.code}</p>
-          <p className={cn("mt-1 font-display text-2xl leading-tight", order.status === "ready" && "text-ok", stopped && "text-danger")}>{headline}</p>
-        </div>
-        <p className="shrink-0 font-semibold">{formatPKR(order.total)}</p>
+    <section className={cn("relative overflow-hidden rounded-card border p-6 text-center", ready ? "border-ok bg-ok/10" : "border-accent/40 bg-surface")}>
+      <div aria-hidden className={cn("pointer-events-none absolute -top-24 left-1/2 size-64 -translate-x-1/2 rounded-full blur-3xl", ready ? "bg-ok/20" : "bg-accent/20")} />
+      <p className="relative text-sm font-semibold">{ready ? "🍽" : "🔥"} {title}</p>
+
+      <div className="relative mt-4">
+        {ready ? (
+          <p className="font-display text-6xl text-ok">Arriving now</p>
+        ) : late ? (
+          <p className="font-display text-5xl">Just a few more minutes</p>
+        ) : (
+          <p className="font-display text-7xl tabular-nums tracking-tight" aria-live="off">
+            {mm}:{ss}
+          </p>
+        )}
+        {!ready && !late && <p className="mt-1 text-sm text-muted">Arriving around {clock}</p>}
       </div>
 
-      {!stopped && !done && (
-        <div className="mt-4 h-2 overflow-hidden rounded-full bg-line">
-          <div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2 transition-[width] duration-700" style={{ width: `${Math.round(progress * 100)}%` }} />
-        </div>
-      )}
+      <ol className="relative mt-6 grid grid-cols-3 gap-2 text-xs font-semibold">
+        {["Accepted", "Cooking", "On its way"].map((s, i) => (
+          <li key={s} className="grid gap-2">
+            <span className={cn("h-1.5 rounded-full", i < step ? "bg-ok" : i === step ? "animate-pulse bg-accent" : "bg-line")} />
+            <span className={i <= step ? "text-fg" : "text-muted"}>{s}</span>
+          </li>
+        ))}
+      </ol>
+      {more > 0 && <p className="relative mt-4 text-xs text-muted">+ {more} more order{more > 1 ? "s" : ""} on the way</p>}
+    </section>
+  );
+}
 
-      <ul className="mt-4 space-y-2">
+/* ───────────── After the food is served ───────────── */
+
+function EnjoyCard({ go, paying }: { go: (v: View) => void; paying: boolean }) {
+  return (
+    <section className="rounded-card border border-line bg-surface p-6 text-center">
+      <p className="text-5xl" aria-hidden>😋</p>
+      <h1 className="mt-3 text-4xl">Enjoy your meal!</h1>
+      <p className="mt-1 text-muted">Want anything else? Just order, it comes straight to your table.</p>
+      <div className="mt-6 grid gap-3">
+        <button onClick={() => go("menu")} className="h-14 rounded-btn border border-line font-bold uppercase tracking-wider">
+          + Order more
+        </button>
+        <button onClick={() => go("bill")} className="h-14 rounded-btn bg-accent font-bold uppercase tracking-wider text-on-accent">
+          {paying ? "🧾 Payment in progress" : "🧾 I'm done · Get the bill"}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function OrderCard({ order }: { order: TableOrder }) {
+  const stopped = isStopped(order);
+  return (
+    <article className={cn("rounded-card border bg-surface p-4", order.status === "ready" ? "border-ok" : stopped ? "border-danger" : "border-line")}>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs font-bold uppercase tracking-widest text-muted">{order.code}</p>
+        {stopped && <p className="text-sm font-semibold text-danger">Not accepted, please ask a waiter</p>}
+      </div>
+      <ul className="mt-3 space-y-2">
         {order.items.map((i) => (
           <li key={i.id} className="flex items-start justify-between gap-3">
             <div className="min-w-0">

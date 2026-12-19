@@ -1,4 +1,5 @@
 /** Shapes shared by the table QR app (browser) and its server actions. */
+import type { PaymentMethod } from "@/lib/payment-methods";
 
 export type ItemStatus = "queued" | "cooking" | "ready" | "served";
 export type OrderStatus =
@@ -31,8 +32,11 @@ export type TableOrder = {
   total: number;
 };
 
+export type TablePayment = { method: PaymentMethod; amount: number; status: "pending" | "failed"; online: boolean };
+export type TablePaid = { amount: number; receipt: string; method: PaymentMethod };
+
 export type TableState =
-  | { joined: false; table: { number: number; area: string | null } }
+  | { joined: false; table: { number: number; area: string | null }; paid: TablePaid | null }
   | {
       joined: true;
       table: { number: number; area: string | null };
@@ -41,5 +45,7 @@ export type TableState =
       cart: TableCartLine[];
       orders: TableOrder[];
       openRequests: ServiceKind[];
+      /** The latest payment for this visit, while it's in progress or just declined. */
+      payment: TablePayment | null;
       wifi: { ssid: string; password: string; security: string } | null;
     };

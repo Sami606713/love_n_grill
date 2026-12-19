@@ -19,7 +19,8 @@ export type Permission =
   | "reports.view" // dashboard, sales and revenue reports
   | "menu.manage" // add, edit and hide dishes, prices and photos
   | "orders.manage" // order history: mark paid, cancel, receipts
-  | "settings.manage"; // opening hours, online-order pause, delivery zones, tax, contact info
+  | "settings.manage" // opening hours, online-order pause, delivery zones, tax, contact info
+  | "payments.confirm"; // counter: confirm cash / card table payments, print receipts
 
 const ALL: Permission[] = [
   "kitchen.view",
@@ -37,20 +38,21 @@ const ALL: Permission[] = [
   "menu.manage",
   "orders.manage",
   "settings.manage",
+  "payments.confirm",
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   admin: ALL,
   manager: ALL.filter((p) => p !== "staff.manage_admins"),
   chef: ["kitchen.view", "orders.accept", "orders.cook", "menu.soldout"],
-  waiter: ["kitchen.view", "orders.handover", "service.resolve", "tables.close"],
+  waiter: ["kitchen.view", "orders.handover", "service.resolve", "tables.close", "payments.confirm"],
 };
 
 export const ROLE_INFO: Record<Role, { label: string; description: string }> = {
   admin: { label: "Admin", description: "Full access: dashboard, sales reports, kitchen, tables & QR, Wi-Fi, staff and other admins." },
   manager: { label: "Manager", description: "Everything except adding or changing admins." },
   chef: { label: "Chef", description: "Kitchen: accept orders, cook items, mark items sold out." },
-  waiter: { label: "Waiter", description: "Serve ready orders, answer customer requests, close table visits." },
+  waiter: { label: "Waiter", description: "Serve ready orders, answer customer requests, take table payments, close table visits." },
 };
 
 export const can = (role: Role, permission: Permission) => ROLE_PERMISSIONS[role].includes(permission);

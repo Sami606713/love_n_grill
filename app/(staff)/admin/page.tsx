@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BrandSplit } from "@/components/charts/brand-split";
 import { ColumnChart } from "@/components/charts/column-chart";
+import { LineChart } from "@/components/charts/line-chart";
 import { RankedBars } from "@/components/charts/ranked-bars";
 import { StatTile, pctChange } from "@/components/charts/stat-tile";
 import { LiveRefresh } from "@/components/staff/live-refresh";
@@ -54,10 +55,12 @@ async function Content() {
   const today = resolveRange("today");
   const yesterday = previousRange(today);
 
-  const [sum, prev, series, byType, cats, top, live, recent] = await Promise.all([
+  const month = resolveRange("30d");
+  const [sum, prev, series, trend, byType, cats, top, live, recent] = await Promise.all([
     getSummary(today),
     getSummary(yesterday),
     getRevenueSeries(today),
+    getRevenueSeries(month),
     getByOrderType(today),
     getByCategory(today),
     getTopItems(today, 5),
@@ -134,6 +137,19 @@ async function Content() {
             <BrandSplit parts={cats.brands} />
           </section>
         </div>
+
+        <section className={card}>
+          <div className="flex items-center justify-between">
+            <h2 className="text-base">Revenue · last 30 days</h2>
+            <Link href="/admin/reports?range=30d" className="text-sm text-muted hover:text-fg">Details →</Link>
+          </div>
+          <div className="mt-4">
+            <LineChart
+              points={trend}
+              caption={`${formatPKR(trend.reduce((n, p) => n + p.revenue, 0))} from ${trend.reduce((n, p) => n + p.orders, 0)} orders`}
+            />
+          </div>
+        </section>
 
         <div className="grid gap-6 lg:grid-cols-3">
           <section className={card}>

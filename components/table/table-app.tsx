@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { addToTableCart, enterTable, getSoldOut, getTableState } from "@/app/actions/table";
 import { BrandProvider } from "@/components/brand-context";
 import { ItemSheet } from "@/components/menu/item-sheet";
+import { TableBill } from "@/components/table/table-bill";
 import { TableCart } from "@/components/table/table-cart";
 import { HelpSheet } from "@/components/table/help-sheet";
 import { TableMenu } from "@/components/table/table-menu";
@@ -11,13 +12,15 @@ import { TableOrders } from "@/components/table/table-orders";
 import { TableWelcome } from "@/components/table/table-welcome";
 import { TableWifi } from "@/components/table/table-wifi";
 import type { BrandId } from "@/lib/brand";
+import { PAYMENT_LABEL } from "@/lib/payment-methods";
+import { formatPKR } from "@/lib/pricing";
 import type { TableState } from "@/lib/table-types";
 import type { MenuCategory } from "@/lib/types";
 import { useUI } from "@/lib/ui-store";
 import { useLive } from "@/lib/use-live";
 import { cn } from "@/lib/utils";
 
-export type View = "welcome" | "wifi" | "menu" | "cart" | "table";
+export type View = "welcome" | "wifi" | "menu" | "cart" | "table" | "bill";
 export type Joined = Extract<TableState, { joined: true }>;
 
 export function TableApp({ code, tableNumber, menu }: { code: string; tableNumber: number; menu: MenuCategory[] }) {
@@ -92,6 +95,26 @@ export function TableApp({ code, tableNumber, menu }: { code: string; tableNumbe
 
   if (state === null) return <Shell brand="grill"><Centered>Opening table {tableNumber}…</Centered></Shell>;
   if (state === "missing") return <Shell brand="grill"><Centered>This table QR isn&apos;t active. Please ask a waiter.</Centered></Shell>;
+  if (!state.joined && state.paid) {
+    return (
+      <Shell brand="grill">
+        <Centered>
+          <div className="mx-auto grid size-24 animate-rise place-items-center rounded-full bg-ok text-5xl text-on-accent">✓</div>
+          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.25em] text-ok">Paid · {formatPKR(state.paid.amount)}</p>
+          <p className="mt-2 font-display text-5xl uppercase text-fg">Thank you, table {state.table.number}! ❤️</p>
+          <div className="mt-8 rounded-card border border-line bg-surface p-5 text-fg">
+            <p className="text-3xl" aria-hidden>🧾</p>
+            <p className="mt-2 font-semibold">Please collect your receipt from the counter</p>
+            <p className="mt-1 text-sm text-muted">Receipt {state.paid.receipt} · {PAYMENT_LABEL[state.paid.method]}</p>
+          </div>
+          <p className="mt-8 text-sm">We hope to see you again soon.</p>
+          <button onClick={join} className="mt-4 text-sm font-semibold text-muted underline">
+            Order something more
+          </button>
+        </Centered>
+      </Shell>
+    );
+  }
   if (!state.joined) {
     return (
       <Shell brand="grill">
@@ -136,7 +159,8 @@ export function TableApp({ code, tableNumber, menu }: { code: string; tableNumbe
           </BrandProvider>
         )}
         {view === "cart" && <TableCart state={state} code={code} go={setView} onSent={() => showToast("Sent to the kitchen 🔥")} />}
-        {view === "table" && <TableOrders state={state} go={setView} onHelp={() => setHelpOpen(true)} />}
+        {view === "table" && <TableOrders state={state} go={setView} />}
+        {view === "bill" && <TableBill state={state} code={code} go={setView} />}
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto grid max-w-xl grid-cols-4 border-t border-line bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl">

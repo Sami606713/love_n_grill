@@ -30,7 +30,8 @@ export const orderStatusEnum = pgEnum("order_status", [
   "cancelled",
 ]);
 
-export const paymentMethodEnum = pgEnum("payment_method", ["cash", "card", "jazzcash", "easypaisa"]);
+export const paymentMethodEnum = pgEnum("payment_method", ["cash", "card", "jazzcash", "easypaisa", "bank"]);
+export const paymentStateEnum = pgEnum("payment_state", ["pending", "paid", "failed", "cancelled"]);
 export const paymentStatusEnum = pgEnum("payment_status", ["unpaid", "pending", "paid", "refunded"]);
 export const modifierGroupKindEnum = pgEnum("modifier_group_kind", ["addon", "flavor"]);
 export const itemStatusEnum = pgEnum("item_status", ["queued", "cooking", "ready", "served"]);
@@ -354,4 +355,47 @@ export const orderEvents = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("order_events_order_idx").on(t.orderId)],
+);
+
+/* ───────────── Table payments (dine-in bill) ───────────── */
+
+/**
+ * One payment for a table visit's bill. Created as "pending" when the guest
+ * picks a method; becomes "paid" only when staff confirm (cash / card) or the
+ * payment gateway's server confirms (JazzCash / Easypaisa / bank). Never from
+ * the guest's phone alone.
+ */
+export const payments = pgTable(
+  "payments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** Receipt number shown to the guest, e.g. 1001 → "R-1001". */
+    number: serial("number").notNull().unique(),
+    sessionId: uuid("session_id")
+      .notNull()
+      .references(() => diningSessions.id),
+    tableId: integer("table_id")
+      .notNull()
+      .references(() => diningTables.id),
+    orderIds: jsonb("order_ids").$type<string[]>().notNull(),
+    subtotal: integer("subtotal").notNull(),
+    tax: integer("tax").notNull().default(0),
+    amount: integer("amount").notNull(),
+    method: paymentMethodEnum("method").notNull(),
+    status: paymentStateEnum("status").notNull().default("pending"),
+    /** "counter" (staff confirm) or the gateway's name, e.g. "demo". */
+    provider: text("provider").notNull(),
+    providerRef: text("provider_ref"),
+    confirmedBy: text("confirmed_by"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    /** Set by the counter screen that printed the receipt, so it prints once. */
+    printedAt: timestamp("printed_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("payments_session_idx").on(t.sessionId),
+    index("payments_status_idx").on(t.status, t.createdAt),
+    // At most one payment in progress per visit.
+    uniqueIndex("payments_one_pending_idx").on(t.sessionId).where(sql`status = 'pending'`),
+  ],
 );

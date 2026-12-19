@@ -14,6 +14,7 @@ import {
   type KitchenOrder,
 } from "@/app/actions/kitchen";
 import { closeVisit } from "@/app/actions/admin";
+import { confirmPayment } from "@/app/actions/bill";
 import type { Permission } from "@/lib/permissions";
 import type { ItemStatus } from "@/lib/table-types";
 import { useLive } from "@/lib/use-live";
@@ -55,7 +56,7 @@ export function KitchenBoard({ initial }: { initial: Board }) {
   const [now, setNow] = useState(() => Date.now());
   const [soundOn, setSoundOn] = useState(false);
   const audio = useRef<AudioContext | null>(null);
-  const seen = useRef(new Set([...initial.orders.map((o) => o.id), ...initial.requests.map((r) => `r${r.id}`)]));
+  const seen = useRef(new Set([...initial.orders.map((o) => o.id), ...initial.requests.map((r) => `r${r.id}`), ...initial.payments.map((p) => `r${p.id}`)]));
   const loading = useRef(false);
   const again = useRef(false);
 
@@ -70,7 +71,7 @@ export function KitchenBoard({ initial }: { initial: Board }) {
       do {
         again.current = false;
         const next = await getKitchenBoard();
-        const fresh = [...next.orders.map((o) => o.id), ...next.requests.map((r) => `r${r.id}`)].filter((id) => !seen.current.has(id));
+        const fresh = [...next.orders.map((o) => o.id), ...next.requests.map((r) => `r${r.id}`), ...next.payments.map((p) => `r${p.id}`)].filter((id) => !seen.current.has(id));
         fresh.forEach((id) => seen.current.add(id));
         if (fresh.length) beep(audio.current, fresh.some((id) => id.startsWith("r")) ? 1 : 3);
         setBoard(next);
@@ -137,9 +138,12 @@ export function KitchenBoard({ initial }: { initial: Board }) {
       </div>
 
       {/* Service requests */}
-      {can("service.resolve") && board.requests.length > 0 && (
+      {(board.payments.length > 0 || (can("service.resolve") && board.requests.length > 0)) && (
         <div className="flex flex-wrap gap-2 border-b border-line bg-accent/10 px-4 py-3 md:px-6">
-          {board.requests.map((r) => (
+          {board.payments.map((p) => (
+            <PaymentChip key={p.id} p={p} now={now} />
+          ))}
+          {can("service.resolve") && board.requests.map((r) => (
             <RequestChip key={r.id} r={r} now={now} canClose={can("tables.close")} />
           ))}
         </div>
@@ -330,6 +334,22 @@ function RequestChip({ r, now, canClose }: { r: Board["requests"][number]; now: 
         Done
       </button>
       {r.kind === "bill" && canClose && <CloseVisitButton tableId={r.tableId} />}
+    </div>
+  );
+}
+
+/** A table wants to pay a waiter: go collect, then tap Received (prints the receipt at the counter). */
+function PaymentChip({ p, now }: { p: Board["payments"][number]; now: number }) {
+  const [pending, start] = useTransition();
+  const mins = Math.floor((now - new Date(p.createdAt).getTime()) / 60_000);
+  return (
+    <div className={cn("flex items-center gap-3 rounded-md border bg-raised py-2 pl-4 pr-2", mins >= 3 ? "border-danger" : "border-ok/60")}>
+      <span className="font-bold">Table {p.table}</span>
+      <span className="font-semibold">{p.method === "cash" ? "💵 Pay cash" : "💳 Pay by card"} · Rs {p.amount.toLocaleString("en-PK")}</span>
+      <span className={cn("text-sm", mins >= 3 ? "font-bold text-danger" : "text-muted")}>{mins < 1 ? "now" : `${mins}m`}</span>
+      <button disabled={pending} onClick={() => start(async () => void (await confirmPayment(p.id)))} className="h-10 rounded-md bg-ok px-3 text-sm font-bold uppercase text-on-accent">
+        Received
+      </button>
     </div>
   );
 }

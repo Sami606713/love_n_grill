@@ -266,7 +266,7 @@ function GroupEditor({
   return (
     <div className="rounded-btn border border-line bg-surface p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", kind === "flavor" ? "bg-[#8a72e6]/20 text-[#b8a2e6]" : "bg-accent/15 text-accent")}>
+        <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", kind === "flavor" ? "border border-line text-fg" : "bg-fg/10 text-fg")}>
           {kind === "flavor" ? "Pick one flavour" : "Add-ons (pick any)"}
         </span>
         <span className="min-w-40 max-w-64 flex-1">

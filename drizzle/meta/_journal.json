@@ -64,6 +64,13 @@
       "when": 1797670964197,
       "tag": "0008_ordering_hours",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797684543084,
+      "tag": "0009_table_payments",
+      "breakpoints": true
     }
   ]
 }

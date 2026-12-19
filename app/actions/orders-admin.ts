@@ -6,6 +6,7 @@ import { z } from "zod";
 import { assertPermission } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
 import { getOrderDetail, type OrderDetail } from "@/lib/orders-admin";
+import { PAYMENT_METHODS, type PaymentMethod } from "@/lib/payment-methods";
 import { publish } from "@/lib/realtime";
 import { tableTopic } from "@/lib/tables";
 
@@ -19,15 +20,14 @@ async function announce(o: { id: string; tableId: number | null }) {
   refresh();
 }
 
-const METHODS = ["cash", "card", "jazzcash", "easypaisa"] as const;
 
 /**
  * Record that an order was paid. The order's status doesn't change; the
  * payment is written to the timeline (who, how, when).
  */
-export async function markPaid(id: string, method: (typeof METHODS)[number], reference?: string): Promise<{ error?: string }> {
+export async function markPaid(id: string, method: PaymentMethod, reference?: string): Promise<{ error?: string }> {
   const me = await assertPermission("orders.manage");
-  if (!z.uuid().safeParse(id).success || !METHODS.includes(method)) return { error: "Invalid request" };
+  if (!z.uuid().safeParse(id).success || !PAYMENT_METHODS.includes(method)) return { error: "Invalid request" };
   const [o] = await db.select().from(schema.orders).where(eq(schema.orders.id, id));
   if (!o) return { error: "Order not found" };
   if (o.status === "rejected" || o.status === "cancelled") return { error: "This order was cancelled, there's nothing to collect." };

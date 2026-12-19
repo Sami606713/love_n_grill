@@ -1,5 +1,6 @@
 "use server";
 
+import { endVisit } from "@/lib/billing";
 import { and, eq } from "drizzle-orm";
 import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
@@ -67,12 +68,8 @@ export async function closeVisit(tableId: number) {
   const session = await findOpenSession(tableId);
   if (!session) return;
   await db.transaction(async (tx) => {
-    await tx.update(schema.diningSessions).set({ status: "closed", closedAt: new Date() }).where(eq(schema.diningSessions.id, session.id));
-    await tx
-      .update(schema.serviceRequests)
-      .set({ status: "done", resolvedAt: new Date() })
-      .where(and(eq(schema.serviceRequests.sessionId, session.id), eq(schema.serviceRequests.status, "open")));
-    await tx.delete(schema.sessionCartItems).where(eq(schema.sessionCartItems.sessionId, session.id));
+    await tx.update(schema.payments).set({ status: "cancelled" }).where(and(eq(schema.payments.sessionId, session.id), eq(schema.payments.status, "pending")));
+    await endVisit(tx, session.id);
   });
   await publish(["kitchen", tableTopic(tableId)]);
   refresh();

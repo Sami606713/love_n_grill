@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeSwitch } from "@/components/staff/theme";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { signOut } from "@/app/actions/staff";
@@ -141,6 +142,9 @@ export function Sidebar({ groups, active, user }: { groups: NavGroup[]; active: 
 
         {/* User */}
         <div className="shrink-0 border-t border-line p-3">
+          <div className="mb-2">
+            <ThemeSwitch compact={mini} />
+          </div>
           <Link
             href="/account"
             onClick={() => setOpen(false)}

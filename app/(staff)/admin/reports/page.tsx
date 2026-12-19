@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BrandSplit } from "@/components/charts/brand-split";
 import { ColumnChart } from "@/components/charts/column-chart";
+import { LineChart } from "@/components/charts/line-chart";
 import { RangePicker } from "@/components/charts/range-picker";
 import { RankedBars } from "@/components/charts/ranked-bars";
 import { StatTile, pctChange } from "@/components/charts/stat-tile";
@@ -32,16 +33,19 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/repor
   const prevRange = previousRange(range);
   const vsLabel = range.key === "today" ? "yesterday" : range.key === "yesterday" ? "the day before" : "previous period";
 
-  const [sum, prev, series, byType, byPay, cats, top] = await Promise.all([
+  const [sum, prev, series, hours, byType, byPay, cats, top] = await Promise.all([
     getSummary(range),
     getSummary(prevRange),
     getRevenueSeries(range),
+    // Same range, grouped by hour of the day across all its days.
+    getRevenueSeries({ ...range, bucket: "hour" }),
     getByOrderType(range),
     getByPayment(range),
     getByCategory(range),
     getTopItems(range, 10),
   ]);
 
+  const days = Math.max(1, Math.round((range.to.getTime() - range.from.getTime()) / 86_400_000));
   const exportHref = `/admin/reports/export?range=${range.key}&from=${range.fromDay}&to=${range.toDay}`;
   const vs = { vs: vsLabel };
 
@@ -71,7 +75,11 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/repor
           <section className={card}>
             <h2 className="text-base">{range.bucket === "hour" ? "Revenue by hour" : "Revenue by day"}</h2>
             <div className="mt-4">
-              <ColumnChart points={series} caption={`Total ${formatPKR(sum.revenue)} · busiest ${busiest(series)}`} height={240} />
+              {range.bucket === "hour" ? (
+                <ColumnChart points={series} caption={`Total ${formatPKR(sum.revenue)} · busiest ${busiest(series)}`} height={240} />
+              ) : (
+                <LineChart points={series} caption={`Total ${formatPKR(sum.revenue)} · best day ${busiest(series)}`} height={240} />
+              )}
             </div>
           </section>
           <section className={card}>
@@ -90,6 +98,16 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/repor
             </div>
           </section>
         </div>
+
+        {range.bucket === "day" && (
+          <section className={card}>
+            <h2 className="text-base">Busiest hours</h2>
+            <p className="text-sm text-muted">Average orders in each hour of the day. Plan staff and prep around the tall bars.</p>
+            <div className="mt-4">
+              <ColumnChart points={hours} metric="orders" perDay={days} caption={`Peak: ${busiestHours(hours)}`} height={200} />
+            </div>
+          </section>
+        )}
 
         <div className="grid gap-6 lg:grid-cols-2">
           <section className={card}>
@@ -153,6 +171,11 @@ async function Content({ searchParams }: { searchParams: PageProps<"/admin/repor
       </div>
     </StaffShell>
   );
+}
+
+function busiestHours(points: { label: string; orders: number }[]) {
+  const top = [...points].sort((a, b) => b.orders - a.orders).slice(0, 3).filter((p) => p.orders > 0);
+  return top.length ? top.map((p) => p.label).join(", ") : "—";
 }
 
 function busiest(points: { label: string; revenue: number }[]) {

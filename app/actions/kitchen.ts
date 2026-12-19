@@ -4,7 +4,8 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { z } from "zod";
 import { assertPermission, type StaffUser } from "@/lib/auth";
-import { ROLE_PERMISSIONS, type Permission } from "@/lib/permissions";
+import type { PaymentMethod } from "@/lib/payment-methods";
+import { ROLE_PERMISSIONS, can, type Permission } from "@/lib/permissions";
 import { db, schema } from "@/lib/db";
 import { getMenu } from "@/lib/menu";
 import { publish } from "@/lib/realtime";
@@ -29,6 +30,8 @@ export type KitchenBoard = {
   me: { name: string; role: string; permissions: Permission[] };
   orders: KitchenOrder[];
   requests: { id: number; tableId: number; table: number; kind: string; createdAt: string }[];
+  /** Tables waiting to pay a waiter (cash / card). */
+  payments: { id: string; table: number; method: PaymentMethod; amount: number; createdAt: string }[];
   soldOut: { id: number; name: string }[];
   menu: { id: number; name: string }[];
   stations: { slug: string; name: string }[];
@@ -37,7 +40,7 @@ export type KitchenBoard = {
 export async function getKitchenBoard(): Promise<KitchenBoard> {
   const me = await assertPermission("kitchen.view");
 
-  const [orders, requests, stations, menu] = await Promise.all([
+  const [orders, requests, stations, menu, payments] = await Promise.all([
     db
       .select({
         id: schema.orders.id,
@@ -68,6 +71,14 @@ export async function getKitchenBoard(): Promise<KitchenBoard> {
       .orderBy(asc(schema.serviceRequests.createdAt)),
     db.select({ id: schema.stations.id, slug: schema.stations.slug, name: schema.stations.name }).from(schema.stations).orderBy(asc(schema.stations.id)),
     getMenu(),
+    can(me.role, "payments.confirm")
+      ? db
+          .select({ id: schema.payments.id, table: schema.diningTables.number, method: schema.payments.method, amount: schema.payments.amount, createdAt: schema.payments.createdAt })
+          .from(schema.payments)
+          .innerJoin(schema.diningTables, eq(schema.diningTables.id, schema.payments.tableId))
+          .where(and(eq(schema.payments.status, "pending"), eq(schema.payments.provider, "counter")))
+          .orderBy(asc(schema.payments.createdAt))
+      : [],
   ]);
 
   const items = orders.length
@@ -104,6 +115,7 @@ export async function getKitchenBoard(): Promise<KitchenBoard> {
         })),
     })),
     requests: requests.map((r) => ({ id: r.id, tableId: r.tableId, table: r.table, kind: r.kind, createdAt: r.createdAt.toISOString() })),
+    payments: payments.map((p) => ({ ...p, createdAt: p.createdAt.toISOString() })),
     soldOut: all.filter((i) => !i.isAvailable).map((i) => ({ id: i.id, name: i.name })),
     menu: all.map((i) => ({ id: i.id, name: i.name })),
     stations: stations.map((s) => ({ slug: s.slug, name: s.name })),

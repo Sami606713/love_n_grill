@@ -6,6 +6,7 @@ import { cancelOrder, loadOrderDetail, markPaid } from "@/app/actions/orders-adm
 import { columnHelperFor, DataTable, type Columns } from "@/components/admin/data-table";
 import { Sheet } from "@/components/admin/sheet";
 import type { OrderDetail, OrderRow } from "@/lib/orders-admin";
+import { PAYMENT_LABEL, PAYMENT_METHODS, type PaymentMethod } from "@/lib/payment-methods";
 import { formatPKR } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +27,7 @@ export const STATUS: Record<string, { label: string; tone: string }> = {
   cancelled: { label: "Cancelled", tone: "bg-danger/15 text-danger" },
 };
 const TYPE: Record<string, string> = { dine_in: "🍽 Dine-in", takeaway: "🛍 Takeaway", delivery: "🛵 Delivery" };
-const PAY: Record<string, string> = { cash: "Cash", card: "Card", jazzcash: "JazzCash", easypaisa: "Easypaisa" };
+const PAY: Record<string, string> = PAYMENT_LABEL;
 
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit", timeZone: TZ });
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-PK", { day: "numeric", month: "short", timeZone: TZ });
@@ -139,7 +140,7 @@ function OrderPanel({ id, onClose }: { id: string; onClose: () => void }) {
   const [order, setOrder] = useState<OrderDetail | null | undefined>(undefined);
   const [pending, start] = useTransition();
   const [mode, setMode] = useState<"idle" | "pay" | "cancel">("idle");
-  const [method, setMethod] = useState<"cash" | "card" | "jazzcash" | "easypaisa">("cash");
+  const [method, setMethod] = useState<PaymentMethod>("cash");
   const [ref, setRef] = useState("");
   const [reason, setReason] = useState("");
 
@@ -204,7 +205,7 @@ function OrderPanel({ id, onClose }: { id: string; onClose: () => void }) {
             <div className="rounded-card border border-ok/40 bg-ok/5 p-4">
               <p className="font-semibold">Mark {formatPKR(order.total)} as paid</p>
               <div className="mt-3 grid grid-cols-4 gap-2">
-                {(["cash", "card", "jazzcash", "easypaisa"] as const).map((m) => (
+                {PAYMENT_METHODS.map((m) => (
                   <button key={m} onClick={() => setMethod(m)} className={cn("h-10 rounded-btn border text-sm", method === m ? "border-ok bg-ok/15 font-semibold" : "border-line")}>
                     {PAY[m]}
                   </button>

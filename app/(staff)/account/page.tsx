@@ -24,6 +24,7 @@ const PERMISSION_LABEL: Record<string, string> = {
   "menu.manage": "Edit the menu: dishes, prices and photos",
   "orders.manage": "See order history, mark orders paid and cancel them",
   "settings.manage": "Change opening hours, pause online orders, delivery areas, tax and contact details",
+  "payments.confirm": "Confirm cash and card table payments and print receipts",
 };
 
 export default function AccountPage() {

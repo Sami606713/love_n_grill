@@ -1,19 +1,20 @@
 "use server";
 
-import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
 import { getMenu, getSettings, getWifi } from "@/lib/menu";
 import { buildOrderLines, estimateEta, toOrderItemRows } from "@/lib/order-builder";
 import { unitPrice } from "@/lib/pricing";
 import { publish } from "@/lib/realtime";
-import type { ServiceKind, TableState } from "@/lib/table-types";
+import type { ServiceKind, TablePaid, TableState } from "@/lib/table-types";
 import {
   GUEST_COLORS,
   currentGuest,
   findOpenSession,
   findTable,
   getOrOpenSession,
+  readGuestId,
   tableTopic,
   writeGuestCookie,
 } from "@/lib/tables";
@@ -40,10 +41,10 @@ async function requireGuest(code: string) {
 
 async function buildState(ctx: Ctx): Promise<TableState> {
   const tableInfo = { number: ctx.table.number, area: ctx.table.area };
-  if (!ctx.session || !ctx.guest) return { joined: false, table: tableInfo };
+  if (!ctx.session || !ctx.guest) return { joined: false, table: tableInfo, paid: await recentlyPaid(ctx.table.id) };
   const sessionId = ctx.session.id;
 
-  const [guests, cartRows, orderRows, requests, menu, wifi] = await Promise.all([
+  const [guests, cartRows, orderRows, requests, menu, wifi, [lastPayment]] = await Promise.all([
     db.select().from(schema.sessionGuests).where(eq(schema.sessionGuests.sessionId, sessionId)).orderBy(asc(schema.sessionGuests.createdAt)),
     db.select().from(schema.sessionCartItems).where(eq(schema.sessionCartItems.sessionId, sessionId)).orderBy(asc(schema.sessionCartItems.id)),
     db.select().from(schema.orders).where(eq(schema.orders.sessionId, sessionId)).orderBy(desc(schema.orders.createdAt)),
@@ -53,6 +54,7 @@ async function buildState(ctx: Ctx): Promise<TableState> {
       .where(and(eq(schema.serviceRequests.sessionId, sessionId), eq(schema.serviceRequests.status, "open"))),
     getMenu(),
     getWifi(),
+    db.select().from(schema.payments).where(eq(schema.payments.sessionId, sessionId)).orderBy(desc(schema.payments.createdAt)).limit(1),
   ]);
 
   const items = orderRows.length
@@ -122,8 +124,26 @@ async function buildState(ctx: Ctx): Promise<TableState> {
         })),
     })),
     openRequests: [...new Set(requests.map((r) => r.kind).filter((k): k is ServiceKind => k !== "security"))],
+    payment:
+      lastPayment && (lastPayment.status === "pending" || lastPayment.status === "failed")
+        ? { method: lastPayment.method, amount: lastPayment.amount, status: lastPayment.status, online: lastPayment.provider !== "counter" }
+        : null,
     wifi,
   };
+}
+
+/** If this phone's visit at this table was just paid, the thank-you details. */
+async function recentlyPaid(tableId: number): Promise<TablePaid | null> {
+  const gid = await readGuestId();
+  if (!gid || !/^[0-9a-f-]{36}$/.test(gid)) return null;
+  const [row] = await db
+    .select({ p: schema.payments })
+    .from(schema.sessionGuests)
+    .innerJoin(schema.payments, eq(schema.payments.sessionId, schema.sessionGuests.sessionId))
+    .where(and(eq(schema.sessionGuests.id, gid), eq(schema.payments.tableId, tableId), eq(schema.payments.status, "paid"), gte(schema.payments.paidAt, new Date(Date.now() - 2 * 60 * 60 * 1000))))
+    .orderBy(desc(schema.payments.paidAt))
+    .limit(1);
+  return row ? { amount: row.p.amount, receipt: `R-${row.p.number}`, method: row.p.method } : null;
 }
 
 /* ───────────── Joining ───────────── */
@@ -244,6 +264,11 @@ export async function sendTableOrder(code: string, idempotencyKey: string): Prom
   if (dup) return { ok: true };
 
   if (!ctx.guest.verifiedAt) return { ok: false, needsCode: true };
+  const [paying] = await db
+    .select({ id: schema.payments.id })
+    .from(schema.payments)
+    .where(and(eq(schema.payments.sessionId, ctx.session.id), eq(schema.payments.status, "pending")));
+  if (paying) return { ok: false, error: "The bill is being paid. Choose \"Pay another way\" on the bill to order more first." };
   // Online pause and opening hours don't apply: the guest is already sitting in the restaurant.
   const settings = await getSettings();
 

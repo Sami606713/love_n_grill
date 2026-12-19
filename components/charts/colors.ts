@@ -1,12 +1,14 @@
 /**
- * Chart colours for the dark staff surface (#151210).
- * Grill/Brew pair validated with the dataviz palette checker (dark mode):
- * lightness band, chroma floor, CVD ΔE 28 and normal-vision ΔE 30 all pass.
- * Magnitude bars use one neutral warm hue so they never read as "Grill".
+ * Chart colours for the black & white staff theme. They are CSS variables
+ * (set in globals.css for light and dark), so charts follow the theme.
+ * Grill = full ink, Brew = mid grey: far apart in lightness, so they read
+ * apart in both themes and for colour-blind readers; every chart also labels
+ * them by name, so identity never depends on shade alone.
+ * Magnitude bars use full ink; there is only one series in those charts.
  */
 export const CHART = {
-  grill: "#f05a1c",
-  brew: "#8a72e6",
-  magnitude: "#e0a040",
-  grid: "#2a2420",
+  grill: "var(--chart-1)",
+  brew: "var(--chart-2)",
+  magnitude: "var(--chart-1)",
+  grid: "var(--chart-grid)",
 } as const;

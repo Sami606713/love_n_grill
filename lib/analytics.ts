@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "drizzle-orm";
 import { db } from "@/lib/db";
+import { PAYMENT_LABEL } from "@/lib/payment-methods";
 import { BREW_CATEGORIES } from "@/lib/brand";
 
 /**
@@ -191,7 +192,7 @@ export async function getByPayment(r: Range): Promise<Slice[]> {
       GROUP BY 1
     `)
   ).rows as { k: string; revenue: string; orders: string }[];
-  const labels: Record<string, string> = { cash: "Cash", card: "Card", jazzcash: "JazzCash", easypaisa: "Easypaisa" };
+  const labels: Record<string, string> = PAYMENT_LABEL;
   return Object.keys(labels)
     .map((k) => {
       const hit = rows.find((x) => x.k === k);

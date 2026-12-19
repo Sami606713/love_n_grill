@@ -12,10 +12,10 @@ const btn = "inline-flex h-9 items-center rounded-btn border border-line px-3 te
 const card = "rounded-card border border-line bg-surface shadow-card";
 const ROLES: Role[] = ["admin", "manager", "chef", "waiter"];
 const ROLE_TONE: Record<Role, string> = {
-  admin: "bg-accent/15 text-accent",
-  manager: "bg-accent-2/15 text-accent-2",
-  chef: "bg-ok/15 text-ok",
-  waiter: "bg-[#8fc4ee]/15 text-[#8fc4ee]",
+  admin: "bg-fg text-bg",
+  manager: "bg-fg/15 text-fg",
+  chef: "border border-line text-fg",
+  waiter: "border border-line text-muted",
 };
 const ROLE_ICON: Record<Role, string> = { admin: "★", manager: "◆", chef: "🔥", waiter: "🍽" };
 
