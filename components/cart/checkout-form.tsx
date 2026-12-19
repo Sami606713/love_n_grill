@@ -9,9 +9,11 @@ import { FoodImage } from "@/components/menu/food-image";
 import { useBrand } from "@/components/brand-context";
 import { href } from "@/lib/brand";
 import { cartSubtotal, useCart } from "@/lib/cart-store";
+import { onlineOrdering, type OrderingSettings } from "@/lib/hours";
 import { formatPKR } from "@/lib/pricing";
 import type { DeliveryZone } from "@/lib/types";
 import { useHydrated } from "@/lib/ui-store";
+import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/utils";
 
 type OrderType = "takeaway" | "delivery";
@@ -34,7 +36,10 @@ const paymentOptions: Record<OrderType, { value: Payment; label: string; hint: s
 const inputCls =
   "mt-2 h-12 w-full rounded-xl border bg-bg px-4 placeholder:text-muted/60 focus:border-accent focus:outline-none";
 
-export function CheckoutForm({ zones, taxPercent, acceptingOrders }: { zones: DeliveryZone[]; taxPercent: number; acceptingOrders: boolean }) {
+export function CheckoutForm({ zones, taxPercent, ordering }: { zones: DeliveryZone[]; taxPercent: number; ordering: OrderingSettings }) {
+  const now = useNow();
+  const status = now ? onlineOrdering(ordering, now) : { open: true as const };
+  const closedReason = status.open ? null : status.reason;
   const router = useRouter();
   const brand = useBrand();
   const hydrated = useHydrated();
@@ -257,9 +262,9 @@ export function CheckoutForm({ zones, taxPercent, acceptingOrders }: { zones: De
             {formError}
           </p>
         )}
-        {!acceptingOrders && <p className="mt-4 rounded-xl bg-danger/15 p-3 text-sm text-danger">Online ordering is paused right now.</p>}
+        {closedReason && <p className="mt-4 rounded-xl bg-danger/15 p-3 text-sm text-danger">{closedReason}</p>}
 
-        <Button type="submit" size="lg" className="mt-5 w-full" disabled={pending || !acceptingOrders || !!belowMinimum}>
+        <Button type="submit" size="lg" className="mt-5 w-full" disabled={pending || !!closedReason || !!belowMinimum}>
           {pending ? "Sending to the kitchen…" : `Place order · ${formatPKR(total)}`}
         </Button>
         <p className="mt-3 text-center text-xs text-muted">Prices are confirmed by the restaurant when you place the order.</p>

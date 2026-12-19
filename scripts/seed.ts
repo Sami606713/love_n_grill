@@ -15,6 +15,7 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { sql } from "drizzle-orm";
 import { Pool } from "pg";
 import * as s from "../lib/db/schema";
+import { DEFAULT_HOURS } from "../lib/hours";
 
 type SeedAddon = { label: string; price?: number; variantPrices?: { label: string; price: number }[] };
 type SeedItem = {
@@ -99,6 +100,7 @@ async function main() {
       instagram: "https://instagram.com/lovengrill",
       tiktok: "https://www.tiktok.com/@lovengrill",
       taxPercent: 0,
+      openingHours: DEFAULT_HOURS,
     });
 
     const stationRows = await tx

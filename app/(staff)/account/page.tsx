@@ -23,6 +23,7 @@ const PERMISSION_LABEL: Record<string, string> = {
   "reports.view": "See the dashboard and sales reports",
   "menu.manage": "Edit the menu: dishes, prices and photos",
   "orders.manage": "See order history, mark orders paid and cancel them",
+  "settings.manage": "Change opening hours, pause online orders, delivery areas, tax and contact details",
 };
 
 export default function AccountPage() {

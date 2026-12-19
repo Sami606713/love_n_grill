@@ -57,6 +57,13 @@
       "when": 1797627570606,
       "tag": "0007_menu_item_hidden",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797670964197,
+      "tag": "0008_ordering_hours",
+      "breakpoints": true
     }
   ]
 }

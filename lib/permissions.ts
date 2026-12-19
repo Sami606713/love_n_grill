@@ -18,7 +18,8 @@ export type Permission =
   | "staff.manage_admins" // add / edit admins
   | "reports.view" // dashboard, sales and revenue reports
   | "menu.manage" // add, edit and hide dishes, prices and photos
-  | "orders.manage"; // order history: mark paid, cancel, receipts
+  | "orders.manage" // order history: mark paid, cancel, receipts
+  | "settings.manage"; // opening hours, online-order pause, delivery zones, tax, contact info
 
 const ALL: Permission[] = [
   "kitchen.view",
@@ -35,6 +36,7 @@ const ALL: Permission[] = [
   "reports.view",
   "menu.manage",
   "orders.manage",
+  "settings.manage",
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {

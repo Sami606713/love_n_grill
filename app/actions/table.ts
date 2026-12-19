@@ -244,8 +244,8 @@ export async function sendTableOrder(code: string, idempotencyKey: string): Prom
   if (dup) return { ok: true };
 
   if (!ctx.guest.verifiedAt) return { ok: false, needsCode: true };
+  // Online pause and opening hours don't apply: the guest is already sitting in the restaurant.
   const settings = await getSettings();
-  if (!settings.acceptingOrders) return { ok: false, error: "The kitchen isn't taking orders right now. Please ask a waiter." };
 
   const cartRows = await db.select().from(schema.sessionCartItems).where(eq(schema.sessionCartItems.sessionId, ctx.session.id));
   if (!cartRows.length) return { ok: false, error: "The table cart is empty." };

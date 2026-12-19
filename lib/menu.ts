@@ -65,7 +65,7 @@ export async function getSettings(): Promise<RestaurantSettings> {
   cacheTag("settings");
   const [row] = await db.select().from(schema.settings).limit(1);
   if (!row) throw new Error("Settings missing. Run `npm run db:seed`.");
-  return row;
+  return { ...row, pausedUntil: row.pausedUntil?.toISOString() ?? null };
 }
 
 export async function getDeliveryZones() {

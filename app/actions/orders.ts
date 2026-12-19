@@ -3,6 +3,7 @@
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
+import { onlineOrdering } from "@/lib/hours";
 import { getDeliveryZones, getSettings } from "@/lib/menu";
 import { buildOrderLines, estimateEta, toOrderItemRows } from "@/lib/order-builder";
 import { publish } from "@/lib/realtime";
@@ -59,7 +60,8 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
   if (existing) return { ok: true, orderId: existing.id };
 
   const settings = await getSettings();
-  if (!settings.acceptingOrders) return { ok: false, error: "Sorry, we are not taking online orders right now." };
+  const ordering = onlineOrdering(settings, new Date());
+  if (!ordering.open) return { ok: false, error: ordering.reason };
 
   // Prices are always recalculated on the server.
   const built = await buildOrderLines(data.lines.map((l) => ({ ...l, note: l.note || null })));

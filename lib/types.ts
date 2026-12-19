@@ -1,3 +1,4 @@
+import type { WeekHours } from "@/lib/hours";
 export type Variant = { id: number; label: string; price: number };
 
 export type ModifierOption = {
@@ -58,6 +59,9 @@ export type RestaurantSettings = {
   tiktok: string | null;
   taxPercent: number;
   acceptingOrders: boolean;
+  /** ISO time; online orders reopen on their own after it. */
+  pausedUntil: string | null;
+  openingHours: WeekHours | null;
 };
 
 export type DeliveryZone = { id: number; name: string; fee: number; minOrder: number };

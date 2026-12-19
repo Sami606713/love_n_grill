@@ -61,6 +61,10 @@ export const settings = pgTable("settings", {
   /** WPA (default), WEP or nopass. Used for the iPhone Wi-Fi profile. */
   wifiSecurity: text("wifi_security").notNull().default("WPA"),
   acceptingOrders: boolean("accepting_orders").notNull().default(true),
+  /** Short pause during a rush; online orders reopen on their own after this time. */
+  pausedUntil: timestamp("paused_until", { withTimezone: true }),
+  /** Weekly hours, Monday first. Null = no automatic opening/closing. */
+  openingHours: jsonb("opening_hours").$type<{ closed: boolean; open: string; close: string }[]>(),
 });
 
 /* ───────────── Kitchen stations ───────────── */

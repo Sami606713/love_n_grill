@@ -3,7 +3,7 @@ import { ROLE_INFO, can, type Permission } from "@/lib/permissions";
 import { Sidebar, type NavGroup } from "@/components/staff/sidebar";
 import type { NavIcon } from "@/components/staff/nav-icons";
 
-export type Section = "dashboard" | "reports" | "orders" | "kitchen" | "menu" | "tables" | "print" | "staff" | "account";
+export type Section = "dashboard" | "reports" | "orders" | "kitchen" | "menu" | "tables" | "print" | "staff" | "settings" | "account";
 
 type Item = { key: Section | string; href: string; label: string; icon: NavIcon; needs?: Permission; soon?: boolean; external?: boolean };
 
@@ -30,6 +30,7 @@ const NAV: { title: string; items: Item[] }[] = [
       { key: "tables", href: "/admin/tables", label: "Tables & QR", icon: "tables", needs: "tables.manage" },
       { key: "print", href: "/admin/tables/print", label: "Print stands", icon: "print", needs: "tables.manage", external: true },
       { key: "staff", href: "/admin/staff", label: "Staff & roles", icon: "staff", needs: "staff.manage" },
+      { key: "settings", href: "/admin/settings", label: "Settings", icon: "settings", needs: "settings.manage" },
     ],
   },
 ];
